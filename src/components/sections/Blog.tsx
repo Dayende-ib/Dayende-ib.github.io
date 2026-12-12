@@ -17,7 +17,7 @@ export default async function Blog({ locale }: { locale: string }) {
     <section id="blog" className="py-14 sm:py-20">
       <Container className="space-y-8 sm:space-y-10">
         <SectionHeading
-          index="07"
+          index="06"
           eyebrow={t("eyebrow")}
           title={t("title")}
           description={t("description")}

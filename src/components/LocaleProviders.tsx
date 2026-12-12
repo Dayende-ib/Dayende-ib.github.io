@@ -21,7 +21,6 @@ const pickClientMessages = (messages: Messages): AbstractIntlMessages => ({
   impact: messages.impact,
   skills: messages.skills,
   projects: messages.projects,
-  testimonials: messages.testimonials,
   cv: messages.cv,
   services: { process: messages.services.process },
   contact: { form: messages.contact.form }

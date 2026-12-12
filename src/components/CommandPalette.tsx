@@ -23,7 +23,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { trackEvent } from "@/components/Analytics";
 import { easeOutExpo } from "@/components/motion/easing";
 import { useProjectModal } from "@/components/projects/ProjectProvider";
-import { openCvRequest } from "@/components/CvRequest";
+import { downloadCv } from "@/components/CvDownload";
 import { buildLocalePath, rememberLocale } from "@/components/LanguageSwitcher";
 import { toast } from "@/components/Toaster";
 import { projects } from "@/data/projects";
@@ -149,7 +149,7 @@ export default function CommandPalette() {
         label: t("actions.cv"),
         keywords: "cv resume curriculum recrutement recruitment",
         icon: FileText,
-        run: openCvRequest
+        run: () => downloadCv("palette", locale)
       },
       {
         id: "action-email",

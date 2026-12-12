@@ -21,7 +21,7 @@ export default async function Contact({ locale }: { locale: string }) {
     <section id="contact" className="relative overflow-hidden py-14 sm:py-20">
       <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-[600px] bg-gradient-to-t from-primary/10 to-transparent" />
       <Container className="space-y-8 sm:space-y-10">
-        <SectionHeading index="08" eyebrow={t("eyebrow")} title={t("title")} description={t("subtitle")} />
+        <SectionHeading index="07" eyebrow={t("eyebrow")} title={t("title")} description={t("subtitle")} />
 
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
           <AnimatedSection direction="left" className="flex flex-col gap-4">

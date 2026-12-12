@@ -6,7 +6,12 @@ export const site = {
   whatsapp: "https://wa.me/22657760302",
   linkedin: "https://www.linkedin.com/in/ibrahimdayende",
   github: "https://github.com/Dayende-ib",
-  timeZone: "Africa/Ouagadougou"
+  timeZone: "Africa/Ouagadougou",
+  /** Un CV par langue du site (fichiers dans public/cv/) */
+  cv: {
+    fr: "Ibrahim-Dayende-OUGDA-CV-FR.pdf",
+    en: "Ibrahim-Dayende-OUGDA-Resume-EN.pdf"
+  }
 } as const;
 
 export const sectionIds = [

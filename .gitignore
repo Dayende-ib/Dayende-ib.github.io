@@ -141,6 +141,7 @@ dist
 
 .vscode/
 
-# CV : jamais dans le dépôt (public), envoyé manuellement sur demande
+# CV : seul le PDF public (public/cv/) est versionné, il est téléchargeable sur le site
 src/assets/*.pdf
 *[Cc][Vv]*.pdf
+!public/cv/*.pdf

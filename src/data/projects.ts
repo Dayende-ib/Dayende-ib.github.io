@@ -71,6 +71,25 @@ export const projects: Project[] = [
     codePrivate: true
   },
   {
+    id: "adfa-market",
+    category: "mobile",
+    tags: ["Flutter", "NestJS", "Next.js", "PostgreSQL", "Redis", "Mobile Money"],
+    image: "/projects/adfa-market.jpg",
+    liveUrl: "https://adfa.ibrahimdayende.me",
+    featured: true,
+    clientProject: true,
+    codePrivate: true
+  },
+  {
+    id: "abn-pro-tech",
+    category: "web",
+    tags: ["Next.js 16", "Payload CMS", "PostgreSQL", "Cloudflare R2", "i18n"],
+    image: "/projects/abn-pro-tech.jpg",
+    liveUrl: "https://abnprotech.ibrahimdayende.me",
+    clientProject: true,
+    codePrivate: true
+  },
+  {
     id: "propiflow",
     category: "web",
     tags: ["Node.js", "Flutter", "PostgreSQL", "React.js"],

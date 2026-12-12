@@ -47,7 +47,7 @@
       "github": "Open my GitHub",
       "theme": "Toggle theme",
       "language": "Passer en français",
-      "cv": "Request my CV"
+      "cv": "Download my CV"
     },
     "hints": {
       "navigate": "navigate",
@@ -56,8 +56,9 @@
     }
   },
   "hero": {
-    "status": "Available for projects",
-    "location": "Burkina Faso · remote",
+    "status": "Available now",
+    "engagement": "Full-time · Fixed-term · Freelance",
+    "location": "Burkina Faso · remote · on-site · relocation",
     "intro": "Ibrahim Dayende OUGDA — Full-Stack Web & Mobile",
     "role": "Full-Stack Web & Mobile",
     "headline": {
@@ -444,6 +445,56 @@
           "result": "Fully centralized management, immediate team adoption and faster decisions thanks to reliable, accessible data."
         }
       },
+      "adfa-market": {
+        "title": "Adfa Market - Local marketplace with escrow payments",
+        "description": "In Burkina Faso, buying online from a stranger is still risky: you pay with no guarantee of delivery. Adfa Market holds the buyer's Mobile Money payment in escrow until the parcel arrives, with verified sellers and arbitrated disputes.",
+        "impact": "Buyers browse the catalog or post a purchase request and receive offers from verified sellers. They pay with Orange Money, Moov Money or Wave, and the seller is paid only once delivery is confirmed.",
+        "role": "Full-stack design & development",
+        "metrics": [
+          {
+            "value": "3",
+            "label": "apps: Flutter mobile, NestJS API, Next.js back office"
+          },
+          {
+            "value": "3",
+            "label": "Mobile Money operators: Orange, Moov, Wave"
+          },
+          {
+            "value": "20+",
+            "label": "business modules in the API"
+          }
+        ],
+        "caseStudy": {
+          "challenge": "Local online commerce runs on trust: buyers fear paying and never receiving the goods, sellers fear shipping and never being paid. Buyers also needed a way to ask for products that are not in the catalog yet.",
+          "approach": "Flutter mobile app (Riverpod) for buyers and sellers, NestJS API with clean architecture (PostgreSQL, Redis, TypeORM) and a Next.js back office. SMS OTP sign-in, KYC-verified sellers, purchase requests with competing offers, escrow and seller wallet, dispute handling, subscriptions and ad credits.",
+          "result": "A complete marketplace where money stays locked until delivery: buyers pay with confidence, verified sellers reach new customers and the team settles disputes from the back office."
+        }
+      },
+      "abn-pro-tech": {
+        "title": "ABN PRO TECH Equipments - Bilingual showcase site & catalog",
+        "description": "A professional equipment supplier in Ouagadougou had a one-page website whose contact form sent nothing. The new site presents the full catalog in French and English, and every product page leads to a WhatsApp quote request.",
+        "impact": "The company updates its own products, sectors, brands and partners from a back office, in both languages. The site is built for phones and slow connections, and quote requests arrive by WhatsApp or email.",
+        "role": "Full-stack development (freelance)",
+        "metrics": [
+          {
+            "value": "2",
+            "label": "languages: French and English"
+          },
+          {
+            "value": "1",
+            "label": "back office for all content"
+          },
+          {
+            "value": "0",
+            "label": "developers needed to add a product"
+          }
+        ],
+        "caseStudy": {
+          "challenge": "The old site was a single page: dead mobile menu, products without photos, a contact form that sent nothing. Customers (companies, hospitals, construction and mining sites) mostly browse from their phones.",
+          "approach": "Next.js 16 and Payload CMS 3 on PostgreSQL, media on Cloudflare R2, native content translation, catalog organized by sectors and categories. Prices hidden by default and shown per product, quote form protected by Cloudflare Turnstile and sent with Resend, deployment portable from Vercel to a Docker VPS.",
+          "result": "A fast bilingual site the company runs without a developer, with a clear path from product to quote request."
+        }
+      },
       "clinic-appointment-scheduler": {
         "title": "Clinic Appointment Scheduler - No More Scheduling Chaos",
         "description": "Phone-based appointment booking means missed slots, scheduling conflicts, and frustrated patients. This Flutter app gives patients, doctors, and admins a shared real-time view to coordinate without friction.",
@@ -774,39 +825,7 @@
     }
   },
   "cv": {
-    "button": "Request my CV",
-    "title": "Get my CV",
-    "description": "I share my CV on request, so I know who receives it. Briefly introduce yourself and I'll email it to you within 24 to 48 hours.",
-    "nameLabel": "Full name",
-    "emailLabel": "Work email",
-    "companyLabel": "Company or organization",
-    "purposeLabel": "Reason for the request",
-    "purposes": {
-      "recruitment": "Hiring",
-      "freelance": "Freelance project",
-      "partnership": "Partnership",
-      "other": "Other"
-    },
-    "messageLabel": "Details (optional)",
-    "placeholders": {
-      "name": "Your name",
-      "email": "you@company.com",
-      "company": "Company name",
-      "message": "Role, job posting link, project context…"
-    },
-    "errors": {
-      "name": "Name is required.",
-      "email": "Invalid email.",
-      "company": "Please enter your company or organization.",
-      "purpose": "Please choose a reason.",
-      "submit": "Sending failed. Try again or message me on WhatsApp."
-    },
-    "privacy": "This information is only used to send you my CV.",
-    "submit": "Send request",
-    "sending": "Sending…",
-    "successTitle": "Request sent!",
-    "success": "I'll send my CV to {email} within 24 to 48 hours.",
-    "urgent": "In a hurry? WhatsApp",
-    "close": "Close"
+    "button": "Download my CV",
+    "toast": "CV download started"
   }
 }

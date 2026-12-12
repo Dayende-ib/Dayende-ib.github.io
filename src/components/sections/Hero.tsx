@@ -2,6 +2,7 @@ import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 
 import AnimatedSection from "@/components/AnimatedSection";
+import { CvDownloadButton } from "@/components/CvDownload";
 import Enter from "@/components/motion/Enter";
 import Container from "@/components/Container";
 import LocalTime from "@/components/LocalTime";
@@ -38,6 +39,7 @@ export default async function Hero({ locale }: { locale: string }) {
                 </span>
                 {t("status")}
               </span>
+              <span className="font-medium text-foreground">{t("engagement")}</span>
               <span className="font-mono text-muted-foreground">
                 {t("location")} · <LocalTime />
               </span>
@@ -76,13 +78,14 @@ export default async function Hero({ locale }: { locale: string }) {
                 </Button>
               </Magnetic>
               <Magnetic>
-                <Button asChild size="lg" variant="outline">
-                  <a href="#impact">
-                    {t("cta.secondary")}
-                    <ArrowDown />
-                  </a>
-                </Button>
+                <CvDownloadButton source="hero" size="lg" variant="outline" />
               </Magnetic>
+              <Button asChild size="lg" variant="ghost" className="text-muted-foreground">
+                <a href="#impact">
+                  {t("cta.secondary")}
+                  <ArrowDown />
+                </a>
+              </Button>
             </div>
           </Enter>
         </div>

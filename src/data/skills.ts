@@ -17,11 +17,11 @@ export const skillDomains: SkillDomain[] = [
   {
     key: "web",
     skills: [
-      { id: "react", name: "React", projects: ["propiflow", "kawari-finance-app", "cv-studio"] },
+      { id: "react", name: "React", projects: ["propiflow", "kawari-finance-app", "cv-studio", "abn-pro-tech"] },
       { id: "laravel", name: "Laravel", projects: ["sud-stratvision", "bfa-administration-assistant", "gestion-bibliotheque"] },
-      { id: "node", name: "Node.js · Express", projects: ["propiflow", "clinic-appointment-scheduler"] },
-      { id: "typescript", name: "TypeScript", projects: ["mindease"] },
-      { id: "sql", name: "PostgreSQL · MySQL", projects: ["propiflow", "sud-stratvision", "bfa-administration-assistant", "gestion-bibliotheque"] },
+      { id: "node", name: "Node.js · Express", projects: ["propiflow", "clinic-appointment-scheduler", "adfa-market"] },
+      { id: "typescript", name: "TypeScript", projects: ["mindease", "adfa-market", "abn-pro-tech"] },
+      { id: "sql", name: "PostgreSQL · MySQL", projects: ["propiflow", "sud-stratvision", "bfa-administration-assistant", "gestion-bibliotheque", "adfa-market", "abn-pro-tech"] },
       { id: "nosql", name: "MongoDB · Supabase", projects: ["kawari-finance-app", "clinic-appointment-scheduler", "mindease"] },
       { id: "dashboards", name: { fr: "Dashboards & data viz", en: "Dashboards & data viz" }, projects: ["sud-stratvision", "kawari-finance-app"] },
       { id: "frontend", name: "HTML · CSS · JS", projects: ["bytemarket", "sud-develop-website"] }
@@ -30,9 +30,9 @@ export const skillDomains: SkillDomain[] = [
   {
     key: "mobile",
     skills: [
-      { id: "flutter", name: "Flutter", projects: ["mindease", "propiflow", "clinic-appointment-scheduler"] },
-      { id: "api", name: { fr: "API REST & temps réel", en: "REST & real-time APIs" }, projects: ["propiflow", "clinic-appointment-scheduler", "mindease"] },
-      { id: "multirole", name: { fr: "Apps multi-rôles", en: "Multi-role apps" }, projects: ["clinic-appointment-scheduler", "propiflow"] },
+      { id: "flutter", name: "Flutter", projects: ["mindease", "propiflow", "clinic-appointment-scheduler", "adfa-market"] },
+      { id: "api", name: { fr: "API REST & temps réel", en: "REST & real-time APIs" }, projects: ["propiflow", "clinic-appointment-scheduler", "mindease", "adfa-market"] },
+      { id: "multirole", name: { fr: "Apps multi-rôles", en: "Multi-role apps" }, projects: ["clinic-appointment-scheduler", "propiflow", "adfa-market"] },
       { id: "on-device", name: { fr: "IA embarquée hors-ligne", en: "Offline on-device AI" }, projects: ["offline-gpt"] }
     ]
   },

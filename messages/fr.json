@@ -47,7 +47,7 @@
       "github": "Voir mon GitHub",
       "theme": "Changer de thème",
       "language": "Switch to English",
-      "cv": "Demander mon CV"
+      "cv": "Télécharger mon CV"
     },
     "hints": {
       "navigate": "naviguer",
@@ -56,8 +56,9 @@
     }
   },
   "hero": {
-    "status": "Disponible pour missions",
-    "location": "Burkina Faso · remote",
+    "status": "Disponible immédiatement",
+    "engagement": "CDI · CDD · Freelance",
+    "location": "Burkina Faso · remote · sur site · relocalisation",
     "intro": "Ibrahim Dayende OUGDA — Full-Stack Web & Mobile",
     "role": "Full-Stack Web & Mobile",
     "headline": {
@@ -444,6 +445,56 @@
           "result": "Centralisation complète du pilotage, adoption immédiate par les équipes et décisions plus rapides grâce à des données fiables et accessibles."
         }
       },
+      "adfa-market": {
+        "title": "Adfa Market - Marketplace locale avec paiement sous séquestre",
+        "description": "Au Burkina Faso, acheter à un inconnu en ligne reste risqué : on paie sans garantie de recevoir. Adfa Market bloque l'argent du client en séquestre Mobile Money jusqu'à la réception du colis, avec des vendeurs vérifiés et des litiges arbitrés.",
+        "impact": "Un acheteur peut parcourir le catalogue ou publier une demande d'achat et recevoir les offres de vendeurs vérifiés. Il paie par Orange Money, Moov Money ou Wave : les fonds ne sont versés au vendeur qu'après confirmation de réception.",
+        "role": "Conception & développement full-stack",
+        "metrics": [
+          {
+            "value": "3",
+            "label": "apps : mobile Flutter, API NestJS, back-office Next.js"
+          },
+          {
+            "value": "3",
+            "label": "opérateurs Mobile Money : Orange, Moov, Wave"
+          },
+          {
+            "value": "20+",
+            "label": "modules métier côté API"
+          }
+        ],
+        "caseStudy": {
+          "challenge": "Le commerce local en ligne repose sur la confiance : l'acheteur craint de payer sans être livré, le vendeur craint de livrer sans être payé. Il fallait aussi permettre d'acheter quand le produit n'est pas encore au catalogue.",
+          "approach": "App mobile Flutter (Riverpod) pour acheteurs et vendeurs, API NestJS en clean architecture (PostgreSQL, Redis, TypeORM) et back-office Next.js. Connexion par OTP SMS, vendeurs vérifiés par KYC, demandes d'achat avec offres concurrentes, séquestre et portefeuille vendeur, gestion des litiges, abonnements et crédits publicitaires.",
+          "result": "Une marketplace complète où l'argent reste bloqué jusqu'à la livraison : les acheteurs paient en confiance, les vendeurs vérifiés accèdent à de nouveaux clients et l'équipe arbitre les litiges depuis le back-office."
+        }
+      },
+      "abn-pro-tech": {
+        "title": "ABN PRO TECH Equipments - Site vitrine & catalogue bilingue",
+        "description": "Un fournisseur d'équipements professionnels de Ouagadougou avait un site d'une seule page, avec un formulaire qui n'envoyait rien. Le nouveau site présente tout le catalogue en français et en anglais, et chaque fiche produit mène à une demande de devis sur WhatsApp.",
+        "impact": "L'entreprise met à jour seule ses produits, secteurs, marques et partenaires depuis un back-office, dans les deux langues. Le site est pensé pour le mobile et les connexions lentes, et les demandes de devis arrivent par WhatsApp ou par email.",
+        "role": "Développement full-stack (mission freelance)",
+        "metrics": [
+          {
+            "value": "2",
+            "label": "langues : français et anglais"
+          },
+          {
+            "value": "1",
+            "label": "back-office pour tout le contenu"
+          },
+          {
+            "value": "0",
+            "label": "développeur nécessaire pour ajouter un produit"
+          }
+        ],
+        "caseStudy": {
+          "challenge": "L'ancien site tenait sur une page : menu mobile inactif, produits sans photo, formulaire de contact qui n'envoyait rien. Les clients (entreprises, hôpitaux, chantiers, mines) consultent surtout depuis un téléphone.",
+          "approach": "Next.js 16 et Payload CMS 3 sur PostgreSQL, médias sur Cloudflare R2, traduction native du contenu, catalogue organisé par secteurs et catégories. Prix masqués par défaut et affichables produit par produit, formulaire de devis protégé par Cloudflare Turnstile et envoyé avec Resend, déploiement portable de Vercel vers un VPS Docker.",
+          "result": "Un site rapide et bilingue que l'entreprise gère sans développeur, avec un parcours clair du produit vers la demande de devis."
+        }
+      },
       "clinic-appointment-scheduler": {
         "title": "Clinic Appointment Scheduler - Rendez-vous sans Friction",
         "description": "Gérer les rendez-vous médicaux par téléphone, c'est des oublis, des conflits de planning et du stress de part et d'autre. Cette app Flutter offre une vue commune en temps réel à patients, médecins et admins.",
@@ -774,39 +825,7 @@
     }
   },
   "cv": {
-    "button": "Demander mon CV",
-    "title": "Recevoir mon CV",
-    "description": "J'envoie mon CV sur demande, pour savoir à qui il est transmis. Présentez-vous en quelques mots : je vous l'envoie par email sous 24 à 48 h.",
-    "nameLabel": "Nom complet",
-    "emailLabel": "Email professionnel",
-    "companyLabel": "Entreprise ou organisation",
-    "purposeLabel": "Motif de la demande",
-    "purposes": {
-      "recruitment": "Recrutement",
-      "freelance": "Mission freelance",
-      "partnership": "Partenariat",
-      "other": "Autre"
-    },
-    "messageLabel": "Précisions (optionnel)",
-    "placeholders": {
-      "name": "Votre nom",
-      "email": "vous@entreprise.com",
-      "company": "Nom de l'entreprise",
-      "message": "Poste visé, lien vers l'offre, contexte de la mission…"
-    },
-    "errors": {
-      "name": "Le nom est requis.",
-      "email": "Email invalide.",
-      "company": "Indiquez votre entreprise ou organisation.",
-      "purpose": "Choisissez un motif.",
-      "submit": "L'envoi a échoué. Réessayez ou écrivez-moi sur WhatsApp."
-    },
-    "privacy": "Ces informations servent uniquement à vous envoyer mon CV.",
-    "submit": "Envoyer la demande",
-    "sending": "Envoi…",
-    "successTitle": "Demande envoyée !",
-    "success": "Je vous envoie mon CV à {email} sous 24 à 48 h.",
-    "urgent": "Pressé ? WhatsApp",
-    "close": "Fermer"
+    "button": "Télécharger mon CV",
+    "toast": "Téléchargement du CV lancé"
   }
 }
