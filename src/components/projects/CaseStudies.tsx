@@ -43,6 +43,13 @@ const WHEEL_THRESHOLD = 40;
 const MIN_VISIBLE_RATIO = 0.85;
 /** Mouvement de molette en dessous duquel on ne réagit pas (px) */
 const MIN_WHEEL_DELTA = 4;
+/** Aux extrémités du récit, temps de lecture de la dernière étape avant que la page reparte */
+const EDGE_HOLD_MS = 900;
+/** Temps laissé au recentrage de la carte avant la première étape suivante */
+const CENTERING_MS = 500;
+
+/** Étape affichée, conservée quand on ouvre la page d'un projet puis qu'on revient */
+let rememberedCursor = 0;
 
 function CaseStory() {
   const t = useTranslations("projects");
@@ -52,9 +59,10 @@ function CaseStory() {
   const lastCursor = total * steps.length - 1;
 
   // Curseur unique : projet × étape (0 → total × 3 − 1)
-  const [cursor, setCursor] = useState(0);
-  const cursorRef = useRef(0);
+  const [cursor, setCursor] = useState(rememberedCursor);
+  const cursorRef = useRef(cursor);
   cursorRef.current = cursor;
+  rememberedCursor = cursor;
 
   const moveTo = useCallback(
     (next: number) => setCursor(Math.max(0, Math.min(lastCursor, next))),
@@ -64,51 +72,55 @@ function CaseStory() {
   /*
    * La molette ne pilote le récit que si le curseur est sur la carte (l'écouteur est posé sur elle)
    * et que la carte est presque entièrement visible ; sinon la page défile normalement.
-   * Aux extrémités, on quitte le récit et la page continue de défiler ; la carte n'est plus
-   * recapturée tant qu'elle n'est pas sortie à moitié de l'écran (rebonds d'inertie).
+   * La carte est d'abord recentrée, pour que le récit ne se déroule jamais à moitié hors écran.
+   * Aux extrémités, la dernière étape reste un instant puis la page continue de défiler ;
+   * repartir dans l'autre sens reprend le récit.
    */
   useEffect(() => {
     const stage = stageRef.current;
     if (!stage) return;
     let lockedUntil = 0;
+    let steppedAt = 0;
     let accumulated = 0;
-    // Sortie par une extrémité du récit : plus de capture tant que la carte reste en vue
-    let released = false;
 
     const onWheel = (event: WheelEvent) => {
       if (event.ctrlKey || Math.abs(event.deltaY) < Math.abs(event.deltaX)) return;
       // Micro-mouvements (rebond d'inertie d'un pavé tactile) : ignorés
       if (Math.abs(event.deltaY) < MIN_WHEEL_DELTA) return;
+      // Défilement de page déjà lancé, impossible à retenir : ne pas avancer en même temps
+      if (!event.cancelable) return;
       const direction = event.deltaY > 0 ? 1 : -1;
       const current = cursorRef.current;
       const now = performance.now();
 
-      const rect = stage.getBoundingClientRect();
-      const offset = rect.top + rect.height / 2 - window.innerHeight / 2;
-
-      // La carte est sortie à plus de moitié de l'écran : on peut de nouveau y entrer
-      if (released && Math.abs(offset) > rect.height / 2) released = false;
-      if (released) return;
-
-      // Récit terminé dans ce sens : on le quitte, la page continue de défiler
+      // Récit terminé dans ce sens : on le quitte après le temps de lecture
       if ((direction > 0 && current >= lastCursor) || (direction < 0 && current <= 0)) {
-        if (now >= lockedUntil) released = true;
+        if (now - steppedAt < EDGE_HOLD_MS) event.preventDefault();
         return;
       }
 
       // Carte trop peu visible : la page défile normalement
+      const rect = stage.getBoundingClientRect();
       const visible = Math.min(rect.bottom, window.innerHeight) - Math.max(rect.top, 0);
       if (visible < rect.height * MIN_VISIBLE_RATIO) return;
 
       event.preventDefault();
       if (now < lockedUntil) return;
-
       hideNavbar(STEP_COOLDOWN_MS + 300);
+
+      // Carte coupée par un bord : la recentrer avant d'avancer
+      if (rect.height <= window.innerHeight && (rect.top < 0 || rect.bottom > window.innerHeight)) {
+        lockedUntil = now + CENTERING_MS;
+        window.scrollBy({ top: rect.top - (window.innerHeight - rect.height) / 2, behavior: "smooth" });
+        return;
+      }
+
       if (Math.sign(accumulated) !== direction) accumulated = 0;
       accumulated += event.deltaY;
       if (Math.abs(accumulated) < WHEEL_THRESHOLD) return;
 
       accumulated = 0;
+      steppedAt = now;
       lockedUntil = now + STEP_COOLDOWN_MS;
       setCursor((value) => Math.max(0, Math.min(lastCursor, value + direction)));
     };
