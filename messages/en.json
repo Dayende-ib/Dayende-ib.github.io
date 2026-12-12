@@ -27,7 +27,8 @@
       "projects": "Projects",
       "about": "About",
       "contact": "Contact"
-    }
+    },
+    "recruiter": "Recruiter view"
   },
   "palette": {
     "trigger": "Quick search",
@@ -47,7 +48,8 @@
       "github": "Open my GitHub",
       "theme": "Toggle theme",
       "language": "Passer en français",
-      "cv": "Download my CV"
+      "cv": "Download my CV",
+      "recruiter": "Open the recruiter view"
     },
     "hints": {
       "navigate": "navigate",
@@ -90,13 +92,13 @@
       },
       "shipped": {
         "value": "9+",
-        "label": "projects live or delivered"
+        "label": "projects live and delivered"
       }
     },
     "proofs": {
       "projects": {
         "value": "9+",
-        "label": "projects live or delivered"
+        "label": "projects live and delivered"
       },
       "campaigns": {
         "value": "30+",
@@ -152,7 +154,7 @@
       },
       "products": {
         "value": "9+",
-        "label": "projects live or delivered",
+        "label": "projects live and delivered",
         "detail": "In production: publicly live or delivered to clients."
       },
       "automations": {
@@ -623,6 +625,23 @@
           }
         ]
       }
+    },
+    "caseStory": {
+      "navLabel": "Case studies",
+      "steps": {
+        "challenge": "The problem",
+        "approach": "The solution",
+        "result": "The result"
+      },
+      "swipeHint": "← Swipe to see the other projects →",
+      "tabs": {
+        "challenge": "Problem",
+        "approach": "Solution",
+        "result": "Result"
+      },
+      "prev": "Previous step",
+      "next": "Next step",
+      "wheelHint": "Hover the card and scroll to move through the story, or use the arrows."
     }
   },
   "about": {
@@ -827,5 +846,119 @@
   "cv": {
     "button": "Download my CV",
     "toast": "CV download started"
+  },
+  "recruiter": {
+    "metaTitle": "Ibrahim Dayende OUGDA · Recruiter view",
+    "metaDescription": "My profile in 30 seconds: full-stack & AI developer, available now for full-time, fixed-term or freelance roles. Resume, key projects and background.",
+    "back": "Full portfolio",
+    "eyebrow": "Recruiter view · 30-second read",
+    "title": "Full-Stack & AI Developer",
+    "pitch": "I design and ship web apps, mobile apps and APIs with built-in AI: LLMs, RAG, agents, OCR. Winner of the 2025 AI Hackathon and currently working at Total Innovation, I also bring over two years of experience in digital acquisition.",
+    "photoAlt": "Portrait of Ibrahim Dayende OUGDA",
+    "proofsTitle": "Key numbers",
+    "proofs": [
+      {
+        "value": "1st",
+        "label": "prize, 2025 AI Hackathon, built in 48 hours"
+      },
+      {
+        "value": "9+",
+        "label": "projects live and delivered"
+      },
+      {
+        "value": "2",
+        "label": "client platforms delivered in 2026"
+      },
+      {
+        "value": "$0.18",
+        "label": "per Meta Ads conversation, 3.6M+ impressions"
+      }
+    ],
+    "projectsTitle": "Key projects",
+    "caseLink": "Case study",
+    "liveLink": "Live",
+    "stackTitle": "Stack",
+    "stack": [
+      {
+        "label": "Web",
+        "value": "TypeScript, React, Next.js, Node.js, NestJS, Laravel"
+      },
+      {
+        "label": "Mobile",
+        "value": "Flutter"
+      },
+      {
+        "label": "Data",
+        "value": "PostgreSQL, MySQL, Supabase, MongoDB, Redis"
+      },
+      {
+        "label": "AI",
+        "value": "LLMs, RAG, agents, OCR, Python, n8n"
+      },
+      {
+        "label": "DevOps",
+        "value": "Docker, Linux, Vercel, AWS S3, Cloudflare R2"
+      },
+      {
+        "label": "Growth",
+        "value": "Meta Ads, Google Ads, sales funnels"
+      }
+    ],
+    "infoTitle": "Practical details",
+    "info": [
+      {
+        "label": "Contract",
+        "value": "Full-time · Fixed-term · Freelance"
+      },
+      {
+        "label": "Availability",
+        "value": "Now, no notice period"
+      },
+      {
+        "label": "Location",
+        "value": "Burkina Faso · remote, on-site or relocation"
+      },
+      {
+        "label": "Languages",
+        "value": "French (fluent) · English (intermediate, B1)"
+      }
+    ],
+    "timelineTitle": "Background",
+    "timeline": [
+      {
+        "period": "Feb 2026 – present",
+        "role": "Full-Stack Developer",
+        "org": "Total Innovation",
+        "detail": "B2B SaaS that sends OTP codes over WhatsApp, virtual-reality e-learning platform."
+      },
+      {
+        "period": "2026",
+        "role": "Freelance Full-Stack Developer",
+        "org": "Adfa Market · ABN PRO TECH",
+        "detail": "Marketplace with Mobile Money escrow payments, bilingual showcase site with a back office."
+      },
+      {
+        "period": "Aug – Oct 2025",
+        "role": "Software Development Intern",
+        "org": "SUD SARL",
+        "detail": "SUD-StratVision, a strategic management dashboard built with Laravel."
+      },
+      {
+        "period": "2023 – 2026",
+        "role": "Bachelor's in Software Engineering & Entrepreneurship",
+        "org": "Burkina Institute of Technology",
+        "detail": "Thesis: MindEase, an AI emotional support assistant."
+      },
+      {
+        "period": "2022 – 2024",
+        "role": "Digital Marketing Specialist",
+        "org": "DAAZ Marketing",
+        "detail": "Meta and Google Ads campaigns, sales funnels, landing pages."
+      }
+    ],
+    "ctaTitle": "Hiring?",
+    "ctaText": "Download my resume or reach me directly by email or WhatsApp.",
+    "emailSubject": "Opportunity for Ibrahim Dayende OUGDA",
+    "fullPortfolio": "See the full portfolio"
   }
 }

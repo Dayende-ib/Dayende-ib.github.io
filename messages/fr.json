@@ -27,7 +27,8 @@
       "projects": "Projets",
       "about": "À propos",
       "contact": "Contact"
-    }
+    },
+    "recruiter": "Vue recruteur"
   },
   "palette": {
     "trigger": "Recherche rapide",
@@ -47,7 +48,8 @@
       "github": "Voir mon GitHub",
       "theme": "Changer de thème",
       "language": "Switch to English",
-      "cv": "Télécharger mon CV"
+      "cv": "Télécharger mon CV",
+      "recruiter": "Ouvrir la vue recruteur"
     },
     "hints": {
       "navigate": "naviguer",
@@ -90,13 +92,13 @@
       },
       "shipped": {
         "value": "9+",
-        "label": "projets en ligne ou livrés"
+        "label": "projets en ligne et livrés"
       }
     },
     "proofs": {
       "projects": {
         "value": "9+",
-        "label": "projets en ligne ou livrés"
+        "label": "projets en ligne et livrés"
       },
       "campaigns": {
         "value": "30+",
@@ -152,7 +154,7 @@
       },
       "products": {
         "value": "9+",
-        "label": "projets en ligne ou livrés",
+        "label": "projets en ligne et livrés",
         "detail": "En production : accessibles en ligne ou livrés à des clients."
       },
       "automations": {
@@ -623,6 +625,23 @@
           }
         ]
       }
+    },
+    "caseStory": {
+      "navLabel": "Études de cas",
+      "steps": {
+        "challenge": "Le problème",
+        "approach": "La solution",
+        "result": "Le résultat"
+      },
+      "swipeHint": "← Faites glisser pour voir les autres projets →",
+      "tabs": {
+        "challenge": "Problème",
+        "approach": "Solution",
+        "result": "Résultat"
+      },
+      "prev": "Étape précédente",
+      "next": "Étape suivante",
+      "wheelHint": "Survolez la carte et faites défiler pour avancer dans le récit, ou utilisez les flèches."
     }
   },
   "about": {
@@ -827,5 +846,119 @@
   "cv": {
     "button": "Télécharger mon CV",
     "toast": "Téléchargement du CV lancé"
+  },
+  "recruiter": {
+    "metaTitle": "Ibrahim Dayende OUGDA · Vue recruteur",
+    "metaDescription": "Mon profil en 30 secondes : développeur full-stack & IA, disponible immédiatement en CDI, CDD ou freelance. CV, projets clés et parcours.",
+    "back": "Portfolio complet",
+    "eyebrow": "Vue recruteur · lecture 30 secondes",
+    "title": "Développeur Full-Stack & IA",
+    "pitch": "Je conçois et mets en production des applications web, mobiles et des API qui intègrent l'IA : LLM, RAG, agents, OCR. Lauréat du Hackathon IA 2025 et en poste chez Total Innovation, j'ai aussi plus de deux ans d'expérience en acquisition digitale.",
+    "photoAlt": "Portrait d'Ibrahim Dayende OUGDA",
+    "proofsTitle": "L'essentiel en chiffres",
+    "proofs": [
+      {
+        "value": "1er",
+        "label": "prix, Hackathon IA 2025, projet livré en 48 h"
+      },
+      {
+        "value": "9+",
+        "label": "projets en ligne ou livrés"
+      },
+      {
+        "value": "2",
+        "label": "plateformes clients livrées en 2026"
+      },
+      {
+        "value": "0,18 $",
+        "label": "par conversation Meta Ads, 3,6 M+ impressions"
+      }
+    ],
+    "projectsTitle": "Projets clés",
+    "caseLink": "Étude de cas",
+    "liveLink": "En ligne",
+    "stackTitle": "Stack",
+    "stack": [
+      {
+        "label": "Web",
+        "value": "TypeScript, React, Next.js, Node.js, NestJS, Laravel"
+      },
+      {
+        "label": "Mobile",
+        "value": "Flutter"
+      },
+      {
+        "label": "Données",
+        "value": "PostgreSQL, MySQL, Supabase, MongoDB, Redis"
+      },
+      {
+        "label": "IA",
+        "value": "LLM, RAG, agents, OCR, Python, n8n"
+      },
+      {
+        "label": "DevOps",
+        "value": "Docker, Linux, Vercel, AWS S3, Cloudflare R2"
+      },
+      {
+        "label": "Acquisition",
+        "value": "Meta Ads, Google Ads, tunnels de vente"
+      }
+    ],
+    "infoTitle": "Infos pratiques",
+    "info": [
+      {
+        "label": "Contrat",
+        "value": "CDI · CDD · Freelance"
+      },
+      {
+        "label": "Disponibilité",
+        "value": "Immédiate, sans préavis"
+      },
+      {
+        "label": "Lieu",
+        "value": "Burkina Faso · remote, sur site ou relocalisation"
+      },
+      {
+        "label": "Langues",
+        "value": "Français courant · Anglais intermédiaire (B1)"
+      }
+    ],
+    "timelineTitle": "Parcours",
+    "timeline": [
+      {
+        "period": "févr. 2026 – aujourd'hui",
+        "role": "Développeur Full-Stack",
+        "org": "Total Innovation",
+        "detail": "SaaS B2B d'envoi de codes OTP par WhatsApp, plateforme d'e-learning en réalité virtuelle."
+      },
+      {
+        "period": "2026",
+        "role": "Développeur Full-Stack freelance",
+        "org": "Adfa Market · ABN PRO TECH",
+        "detail": "Marketplace avec paiement Mobile Money sous séquestre, site vitrine bilingue avec back-office."
+      },
+      {
+        "period": "août – oct. 2025",
+        "role": "Stagiaire développement",
+        "org": "SUD SARL",
+        "detail": "SUD-StratVision, tableau de bord de pilotage stratégique en Laravel."
+      },
+      {
+        "period": "2023 – 2026",
+        "role": "Licence Génie logiciel et entrepreneuriat",
+        "org": "Burkina Institute of Technology",
+        "detail": "Mémoire : MindEase, assistant IA de soutien émotionnel."
+      },
+      {
+        "period": "2022 – 2024",
+        "role": "Spécialiste marketing digital",
+        "org": "DAAZ Marketing",
+        "detail": "Campagnes Meta et Google Ads, tunnels de vente, landing pages."
+      }
+    ],
+    "ctaTitle": "Un poste à pourvoir ?",
+    "ctaText": "Téléchargez mon CV ou écrivez-moi directement par email ou sur WhatsApp.",
+    "emailSubject": "Opportunité pour Ibrahim Dayende OUGDA",
+    "fullPortfolio": "Voir le portfolio complet"
   }
 }

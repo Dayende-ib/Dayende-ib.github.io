@@ -3,8 +3,8 @@
 import { Suspense, useEffect, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, m } from "framer-motion";
-import { ArrowUpRight, Menu, Search, X } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { ArrowUpRight, BriefcaseBusiness, Menu, Search, X } from "lucide-react";
+import { useLocale, useTranslations } from "next-intl";
 
 import { openCommandPalette } from "@/components/CommandPalette";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
@@ -13,6 +13,11 @@ import ThemeToggle from "@/components/ThemeToggle";
 import { Button } from "@/components/ui/button";
 import { site, type SectionId } from "@/data/site";
 import { cn } from "@/lib/utils";
+
+/** Masque la barre pendant `detail` ms (défilement piloté par la page) */
+export const NAVBAR_HIDE_EVENT = "portfolio:navbar-hide";
+export const hideNavbar = (durationMs = 800) =>
+  window.dispatchEvent(new CustomEvent<number>(NAVBAR_HIDE_EVENT, { detail: durationMs }));
 
 const navIds = ["impact", "skills", "services", "projects", "about"] as const satisfies readonly SectionId[];
 
@@ -39,18 +44,43 @@ function useActiveSection() {
 
 export default function Navbar() {
   const t = useTranslations("navbar");
+  const locale = useLocale();
   const palette = useTranslations("palette");
   const active = useActiveSection();
   const [scrolled, setScrolled] = useState(false);
+  const [hidden, setHidden] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [shortcut, setShortcut] = useState("⌘K");
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    let lastY = window.scrollY;
+    // Pendant un défilement piloté par la page (ex. centrage du récit des études de cas)
+    let forcedUntil = 0;
+
+    const onScroll = () => {
+      const y = window.scrollY;
+      const delta = y - lastY;
+      lastY = y;
+      setScrolled(y > 24);
+      if (y < 120) return setHidden(false);
+      if (performance.now() < forcedUntil) return setHidden(true);
+      // Masquée en descendant, réaffichée dès qu'on remonte
+      if (delta > 4) setHidden(true);
+      else if (delta < -4) setHidden(false);
+    };
+    const onForceHide = (event: Event) => {
+      forcedUntil = performance.now() + ((event as CustomEvent<number>).detail ?? 800);
+      setHidden(true);
+    };
+
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener(NAVBAR_HIDE_EVENT, onForceHide);
     if (!/Mac|iPhone|iPad/.test(navigator.platform)) setShortcut("Ctrl K");
-    return () => window.removeEventListener("scroll", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener(NAVBAR_HIDE_EVENT, onForceHide);
+    };
   }, []);
 
   useEffect(() => {
@@ -73,6 +103,7 @@ export default function Navbar() {
         <div
           className={cn(
             "mx-auto flex max-w-7xl items-center justify-between gap-3 rounded-full border px-2 py-2 transition-all duration-500 sm:pl-3",
+            hidden && !menuOpen && "pointer-events-none -translate-y-[130%] opacity-0 focus-within:pointer-events-auto focus-within:translate-y-0 focus-within:opacity-100",
             scrolled
               ? "border-border bg-background/75 shadow-lg shadow-black/10 backdrop-blur-xl"
               : "border-transparent bg-transparent"
@@ -93,7 +124,7 @@ export default function Navbar() {
                     href={`#${id}`}
                     aria-current={active === id ? "location" : undefined}
                     className={cn(
-                      "relative block rounded-full px-3.5 py-2 text-sm transition-colors",
+                      "relative block whitespace-nowrap rounded-full px-3 py-2 text-sm transition-colors xl:px-3.5",
                       active === id ? "text-foreground" : "text-muted-foreground hover:text-foreground"
                     )}
                   >
@@ -119,8 +150,8 @@ export default function Navbar() {
               className="flex h-9 items-center gap-2 rounded-full border border-border bg-background/60 px-2.5 text-muted-foreground transition-colors hover:text-foreground sm:px-3"
             >
               <Search className="h-4 w-4" />
-              <span className="hidden text-sm xl:inline">{t("search")}</span>
-              <kbd className="hidden rounded-md border border-border px-1.5 font-mono text-[10px] md:inline">
+              <span className="hidden text-sm 2xl:inline">{t("search")}</span>
+              <kbd className="hidden whitespace-nowrap rounded-md border border-border px-1.5 font-mono text-[10px] md:inline">
                 {shortcut}
               </kbd>
             </button>
@@ -128,6 +159,16 @@ export default function Navbar() {
             <Suspense fallback={null}>
               <LanguageSwitcher className="hidden sm:flex" />
             </Suspense>
+            <a
+              href={`/${locale}/recruteur/`}
+              data-umami-event="nav-recruiter"
+              aria-label={t("recruiter")}
+              title={t("recruiter")}
+              className="hidden h-9 items-center gap-2 whitespace-nowrap rounded-full border border-signal/40 bg-signal/10 px-2.5 text-sm font-medium text-signal transition-colors hover:bg-signal/20 lg:inline-flex xl:px-3"
+            >
+              <BriefcaseBusiness className="h-4 w-4" />
+              <span className="hidden xl:inline">{t("recruiter")}</span>
+            </a>
             <Button asChild size="sm" className="hidden h-9 px-4 md:inline-flex">
               <a href="#contact" data-umami-event="cta-nav-contact">
                 {t("cta")}
@@ -207,6 +248,14 @@ export default function Navbar() {
                   </m.li>
                 ))}
               </m.ul>
+              <a
+                href={`/${locale}/recruteur/`}
+                data-umami-event="nav-recruiter"
+                className="mt-6 flex items-center justify-center gap-2 rounded-full border border-signal/40 bg-signal/10 py-3 font-medium text-signal"
+              >
+                <BriefcaseBusiness className="h-4 w-4" />
+                {t("recruiter")}
+              </a>
             </nav>
 
             <div className="flex items-center justify-between gap-3">

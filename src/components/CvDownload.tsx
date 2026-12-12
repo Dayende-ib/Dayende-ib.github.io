@@ -15,7 +15,7 @@ import { submitWeb3Forms } from "@/lib/web3forms";
  * au plus une fois par session pour ne pas recevoir de doublons.
  */
 
-export type CvSource = "hero" | "about" | "footer" | "palette";
+export type CvSource = "hero" | "about" | "footer" | "palette" | "recruiter";
 
 const NOTIFIED_KEY = "portfolio:cv-notified";
 

@@ -5,9 +5,10 @@ import { AnimatePresence, m } from "framer-motion";
 import {
   ArrowRight,
   AtSign,
+  BriefcaseBusiness,
   Code2,
-  FileText,
   CornerDownLeft,
+  FileText,
   FolderOpen,
   Github,
   Hash,
@@ -143,6 +144,16 @@ export default function CommandPalette() {
           );
         }
       })),
+      {
+        id: "action-recruiter",
+        group: "actions",
+        label: t("actions.recruiter"),
+        keywords: "recruteur recruiter recrutement hiring cv profil",
+        icon: BriefcaseBusiness,
+        run: () => {
+          window.location.href = `/${locale}/recruteur/`;
+        }
+      },
       {
         id: "action-cv",
         group: "actions",

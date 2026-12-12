@@ -28,10 +28,10 @@ export const projectFilters: ProjectFilterKey[] = ["all", "web", "mobile", "ia",
 
 /** Études de cas mises en avant (cartes empilées), dans l'ordre d'affichage */
 export const caseStudyIds = [
-  "meta-ads-conversations",
+  "adfa-market",
   "anam-meteo-eval",
   "mindease",
-  "sud-stratvision"
+  "meta-ads-conversations"
 ] as const;
 
 export const projects: Project[] = [
