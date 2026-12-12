@@ -297,7 +297,7 @@
     "filtersLabel": "Filtres projets",
     "archive": {
       "title": "Autres projets",
-      "description": "Projets clients, produits en ligne et projets d'études : le statut de chaque projet est indiqué."
+      "description": "Projets clients, projets menés en poste, produits en ligne et projets d'études : le statut de chaque projet est indiqué."
     },
     "count": "{count, plural, =1 {# projet} other {# projets}}",
     "showMore": "{count, plural, =1 {Afficher # projet de plus} other {Afficher # projets de plus}}",
@@ -658,6 +658,47 @@
           "approach": "Un site e-commerce construit de zéro en HTML, CSS et JavaScript purs, sans framework.",
           "result": "Une base solide : chaque ligne est comprise, et cette discipline se retrouve dans les projets suivants."
         }
+      },
+      "miracle": {
+        "title": "Miracle - OTP et campagnes sur WhatsApp, SMS et Email",
+        "description": "Une plateforme SaaS B2B de Total Innovation : une seule API pour les codes OTP, les notifications et les campagnes sur WhatsApp, SMS et Email, avec un tableau de bord par projet.",
+        "impact": "Les entreprises intègrent une seule API pour leurs codes de vérification et leurs campagnes, avec bascule automatique par SMS quand un OTP WhatsApp échoue.",
+        "role": "Développement full-stack, depuis février 2026",
+        "metrics": [
+          {
+            "value": "3",
+            "label": "canaux : WhatsApp, SMS et Email"
+          }
+        ],
+        "caseStudy": {
+          "challenge": "Le SMS coûte cher à l'international et sa délivrabilité baisse, l'email peut arriver en retard, et développer sa propre application d'authentification prend des mois.",
+          "approach": "Une API unique : envoi et vérification d'OTP via WhatsApp Cloud API, bascule automatique par SMS, campagnes WhatsApp, SMS et Email, double clé d'API et tableau de bord par projet. Une option « nom WhatsApp dédié » par client passe par l'API Meta, avec sa grille tarifaire.",
+          "result": "La plateforme est en ligne : les entreprises s'inscrivent, intègrent l'API et suivent leurs quotas et leurs envois depuis leur tableau de bord."
+        }
+      },
+      "til-vr-learning": {
+        "title": "TIL - La réalité virtuelle pour apprendre, même sans internet",
+        "description": "Total Innovation Learning : une plateforme de formation certifiante avec des simulations en réalité virtuelle, qui fonctionne avec ou sans internet.",
+        "impact": "Simulations VR, cours consultables hors ligne, assistant IA sans internet, certificats vérifiables hors ligne et paiement Mobile Money.",
+        "role": "Développement full-stack",
+        "metrics": [],
+        "caseStudy": {
+          "challenge": "Apprendre par la pratique là où la connexion est instable ou absente, et payer sa formation avec les moyens de paiement locaux.",
+          "approach": "Architecture hybride WebXR / Unity, streaming vidéo HLS (AWS S3, Cloudflare R2), nœud solaire qui diffuse les cours sur le Wi-Fi local de l'école, IA adaptative et paiements YengaPay et Moneroo en XOF et en USD.",
+          "result": "Une plateforme en ligne qui réunit formations certifiantes, simulations en réalité virtuelle, contenus hors ligne et paiement Mobile Money."
+        }
+      },
+      "dayende-os": {
+        "title": "Dayende OS - Mon serveur auto-hébergé",
+        "description": "Mon infrastructure auto-hébergée : un VPS Ubuntu qui fait tourner mes services sous Docker, avec des sauvegardes chiffrées et des agents IA de veille.",
+        "impact": "Des services en HTTPS, des sauvegardes testées en restauration et des alertes d'opportunités reçues sur Telegram.",
+        "role": "Conception & administration",
+        "metrics": [],
+        "caseStudy": {
+          "challenge": "Faire tourner mes services et mes automatisations sur un serveur que j'administre, sans risquer de perdre les données.",
+          "approach": "VPS Ubuntu avec Docker Compose (PostgreSQL, Redis, n8n), Caddy pour le HTTPS, sauvegardes chiffrées restic vers Backblaze B2 et agents IA de veille d'opportunités. J'y ai aussi déployé et configuré OpenClaw, un agent IA open source.",
+          "result": "Des services en HTTPS, des sauvegardes testées en restauration et des alertes d'opportunités envoyées sur Telegram."
+        }
       }
     },
     "caseStory": {
@@ -970,7 +1011,7 @@
         "period": "févr. 2026 – aujourd'hui",
         "role": "Développeur Full-Stack",
         "org": "Total Innovation",
-        "detail": "SaaS B2B d'envoi de codes OTP par WhatsApp, plateforme d'e-learning en réalité virtuelle."
+        "detail": "Miracle (OTP et messagerie WhatsApp, SMS, Email) et TIL, plateforme d'e-learning en réalité virtuelle."
       },
       {
         "period": "2026",

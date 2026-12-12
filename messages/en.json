@@ -297,7 +297,7 @@
     "filtersLabel": "Project filters",
     "archive": {
       "title": "More projects",
-      "description": "Client work, live products and academic projects: each project shows its status."
+      "description": "Client work, projects built at my job, live products and academic projects: each project shows its status."
     },
     "count": "{count, plural, =1 {# project} other {# projects}}",
     "showMore": "{count, plural, =1 {Show # more project} other {Show # more projects}}",
@@ -658,6 +658,47 @@
           "approach": "An e-commerce site built from scratch in pure HTML, CSS and JavaScript, with no framework.",
           "result": "A solid foundation: every line is understood, and that discipline shows in later projects."
         }
+      },
+      "miracle": {
+        "title": "Miracle - OTP and campaigns over WhatsApp, SMS and email",
+        "description": "A B2B SaaS platform by Total Innovation: a single API for one-time codes, notifications and campaigns over WhatsApp, SMS and email, with a dashboard per project.",
+        "impact": "Businesses integrate one API for verification codes and campaigns, with automatic SMS fallback when a WhatsApp code fails.",
+        "role": "Full-stack development, since February 2026",
+        "metrics": [
+          {
+            "value": "3",
+            "label": "channels: WhatsApp, SMS and email"
+          }
+        ],
+        "caseStudy": {
+          "challenge": "SMS is expensive internationally and its deliverability is dropping, email can arrive late, and building your own authentication app takes months.",
+          "approach": "A single API: OTP sending and verification through the WhatsApp Cloud API, automatic SMS fallback, WhatsApp, SMS and email campaigns, two API keys and a dashboard per project. A per-client \"dedicated WhatsApp name\" option goes through the Meta API, with its own pricing.",
+          "result": "The platform is live: businesses sign up, integrate the API and track their quotas and messages from their dashboard."
+        }
+      },
+      "til-vr-learning": {
+        "title": "TIL - Learning with virtual reality, even offline",
+        "description": "Total Innovation Learning: a certification training platform with virtual reality simulations that works with or without internet.",
+        "impact": "VR simulations, courses available offline, an AI assistant without internet, offline-verifiable certificates and Mobile Money payment.",
+        "role": "Full-stack development",
+        "metrics": [],
+        "caseStudy": {
+          "challenge": "Learn by doing where connectivity is unstable or missing, and pay for training with local payment methods.",
+          "approach": "Hybrid WebXR / Unity architecture, HLS video streaming (AWS S3, Cloudflare R2), a solar node that serves courses over the school's local Wi-Fi, adaptive AI and YengaPay and Moneroo payments in XOF and USD.",
+          "result": "A live platform bringing together certification courses, virtual reality simulations, offline content and Mobile Money payment."
+        }
+      },
+      "dayende-os": {
+        "title": "Dayende OS - My self-hosted server",
+        "description": "My self-hosted infrastructure: an Ubuntu VPS running my services on Docker, with encrypted backups and AI agents on the lookout for opportunities.",
+        "impact": "Services over HTTPS, restore-tested backups and opportunity alerts delivered on Telegram.",
+        "role": "Design & administration",
+        "metrics": [],
+        "caseStudy": {
+          "challenge": "Run my services and automations on a server I administer myself, without risking data loss.",
+          "approach": "Ubuntu VPS with Docker Compose (PostgreSQL, Redis, n8n), Caddy for HTTPS, encrypted restic backups to Backblaze B2 and AI agents watching for opportunities. I also deployed and configured OpenClaw, an open-source AI agent, on it.",
+          "result": "Services over HTTPS, restore-tested backups and opportunity alerts sent to Telegram."
+        }
       }
     },
     "caseStory": {
@@ -970,7 +1011,7 @@
         "period": "Feb 2026 – present",
         "role": "Full-Stack Developer",
         "org": "Total Innovation",
-        "detail": "B2B SaaS that sends OTP codes over WhatsApp, virtual-reality e-learning platform."
+        "detail": "Miracle (OTP and WhatsApp, SMS and email messaging) and TIL, a virtual-reality e-learning platform."
       },
       {
         "period": "2026",

@@ -126,7 +126,8 @@ export default async function ProjectPageView({ locale, id }: { locale: string; 
                   alt={title}
                   fill
                   sizes="(max-width: 1280px) 100vw, 1232px"
-                  className="object-cover"
+                  // Une capture d'écran se recadre par le bas pour garder son en-tête
+                  className={cn("object-cover", !project.diagram && "object-top")}
                   priority
                 />
               </div>

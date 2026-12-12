@@ -1,6 +1,6 @@
 "use client";
 
-import { Briefcase, Globe, GraduationCap, Sparkles, Timer, Trophy } from "lucide-react";
+import { Briefcase, Building2, Globe, GraduationCap, Sparkles, Timer, Trophy } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import { Badge } from "@/components/ui/badge";
@@ -35,6 +35,12 @@ export default function ProjectBadges({
         <Badge variant="primary" className="bg-background/90 text-[10px]">
           <Briefcase className="h-3 w-3" />
           {t("badges.client")}
+        </Badge>
+      ) : null}
+      {project.company ? (
+        <Badge variant="primary" className="bg-background/90 text-[10px]">
+          <Building2 className="h-3 w-3" />
+          {project.company}
         </Badge>
       ) : null}
       {project.liveUrl ? (

@@ -21,8 +21,12 @@ export const skillDomains: SkillDomain[] = [
       { id: "laravel", name: "Laravel", projects: ["sud-stratvision", "bfa-administration-assistant", "gestion-bibliotheque"] },
       { id: "node", name: "Node.js · Express", projects: ["propiflow", "clinic-appointment-scheduler", "adfa-market"] },
       { id: "typescript", name: "TypeScript", projects: ["mindease", "adfa-market", "abn-pro-tech"] },
-      { id: "sql", name: "PostgreSQL · MySQL", projects: ["propiflow", "sud-stratvision", "bfa-administration-assistant", "gestion-bibliotheque", "adfa-market", "abn-pro-tech"] },
+      { id: "sql", name: "PostgreSQL · MySQL", projects: ["propiflow", "sud-stratvision", "bfa-administration-assistant", "gestion-bibliotheque", "adfa-market", "abn-pro-tech", "dayende-os"] },
       { id: "nosql", name: "MongoDB · Supabase", projects: ["kawari-finance-app", "clinic-appointment-scheduler", "mindease"] },
+      { id: "payments", name: "Mobile Money", projects: ["adfa-market", "til-vr-learning"] },
+      { id: "cloud-storage", name: "AWS S3 · Cloudflare R2", projects: ["til-vr-learning", "abn-pro-tech"] },
+      { id: "xr", name: "WebXR · Unity", projects: ["til-vr-learning"] },
+      { id: "devops", name: "Docker · Linux", projects: ["dayende-os"] },
       { id: "dashboards", name: { fr: "Dashboards & data viz", en: "Dashboards & data viz" }, projects: ["sud-stratvision", "kawari-finance-app"] },
       { id: "frontend", name: "HTML · CSS · JS", projects: ["bytemarket", "sud-develop-website"] }
     ]
@@ -39,12 +43,12 @@ export const skillDomains: SkillDomain[] = [
   {
     key: "ai",
     skills: [
-      { id: "llm", name: "LLM · Agents", projects: ["telegram-youtube-summarizer", "offline-gpt", "bfa-administration-assistant"] },
+      { id: "llm", name: "LLM · Agents", projects: ["telegram-youtube-summarizer", "offline-gpt", "bfa-administration-assistant", "dayende-os"] },
       { id: "rag", name: "RAG", projects: ["bfa-administration-assistant"] },
-      { id: "n8n", name: "n8n", projects: ["telegram-youtube-summarizer"] },
+      { id: "n8n", name: "n8n", projects: ["telegram-youtube-summarizer", "dayende-os"] },
       { id: "make", name: "Make", projects: ["make-social-automation"] },
       { id: "python", name: "Python · Data", projects: ["anam-meteo-eval", "offline-gpt"] },
-      { id: "whatsapp", name: "WhatsApp Cloud API", projects: ["mindease"] },
+      { id: "whatsapp", name: "WhatsApp Cloud API", projects: ["mindease", "miracle"] },
       { id: "reco", name: { fr: "Recommandations IA", en: "AI recommendations" }, projects: ["mindease", "kawari-finance-app"] }
     ]
   },

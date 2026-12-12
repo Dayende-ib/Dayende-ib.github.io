@@ -19,6 +19,10 @@ export type Project = {
   clientProject?: boolean;
   codePrivate?: boolean;
   award?: boolean;
+  /** Projet mené en poste : nom de l'employeur, affiché en badge */
+  company?: string;
+  /** Couverture schématique centrée (covers/build.mjs) plutôt qu'une capture d'écran */
+  diagram?: boolean;
   /** Projet réalisé dans le cadre des études */
   academic?: boolean;
   status?: "wip";
@@ -62,6 +66,24 @@ export const projects: Project[] = [
     featured: true
   },
   {
+    id: "miracle",
+    category: "web",
+    tags: ["SaaS B2B", "WhatsApp Cloud API", "OTP", "SMS", "Email"],
+    image: "/projects/miracle.webp",
+    liveUrl: "https://miracle.total-innovation.net",
+    company: "Total Innovation",
+    codePrivate: true
+  },
+  {
+    id: "til-vr-learning",
+    category: "web",
+    tags: ["WebXR", "Unity", "HLS", "AWS S3", "Cloudflare R2", "Mobile Money"],
+    image: "/projects/til-vr-learning.webp",
+    liveUrl: "https://learning.total-innovation.net",
+    company: "Total Innovation",
+    codePrivate: true
+  },
+  {
     id: "sud-stratvision",
     category: "web",
     tags: ["Laravel 11", "MySQL", "Data viz", "Dashboard"],
@@ -88,6 +110,13 @@ export const projects: Project[] = [
     liveUrl: "https://abnprotech.ibrahimdayende.me",
     clientProject: true,
     codePrivate: true
+  },
+  {
+    id: "dayende-os",
+    category: "ia",
+    tags: ["Docker", "n8n", "PostgreSQL", "Redis", "Caddy", "restic", "OpenClaw"],
+    image: "/projects/dayende-os.webp",
+    diagram: true
   },
   {
     id: "propiflow",

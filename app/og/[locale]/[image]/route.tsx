@@ -27,9 +27,9 @@ export function generateStaticParams() {
 const asset = (file: string) => readFile(path.join(process.cwd(), file));
 
 /** Le moteur de rendu ne lit pas le WebP : la couverture est recadrée puis convertie en JPEG. */
-async function cover(file: string) {
+async function cover(file: string, position: "centre" | "left top") {
   const jpeg = await sharp(path.join(process.cwd(), "public", file))
-    .resize(VISUAL_WIDTH, SIZE.height, { fit: "cover", position: "left top" })
+    .resize(VISUAL_WIDTH, SIZE.height, { fit: "cover", position })
     .jpeg({ quality: 85 })
     .toBuffer();
   return `data:image/jpeg;base64,${jpeg.toString("base64")}`;
@@ -44,7 +44,7 @@ export async function GET(_: Request, { params }: { params: Promise<{ locale: st
   const [display, sans, visual] = await Promise.all([
     asset("src/assets/og/BricolageGrotesque-SemiBold.ttf"),
     asset("src/assets/og/Inter-Regular.ttf"),
-    cover(project.image)
+    cover(project.image, project.diagram ? "centre" : "left top")
   ]);
 
   return new ImageResponse(
