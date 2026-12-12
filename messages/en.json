@@ -295,7 +295,6 @@
     "ctaLabel": "Discuss your project",
     "ctaGithub": "View my GitHub",
     "filtersLabel": "Project filters",
-    "impactEyebrow": "Outcome / impact",
     "archive": {
       "title": "More projects",
       "description": "Client work, live products and academic projects: each project shows its status."
@@ -308,11 +307,6 @@
     "copyLink": "Copy project link",
     "linkCopied": "Project link copied",
     "prefill": "Hi Ibrahim, I'd like to discuss a project similar to “{title}”.",
-    "caseStudy": {
-      "challenge": "The challenge",
-      "approach": "The approach",
-      "result": "The result"
-    },
     "filters": {
       "all": "All",
       "web": "Web",
@@ -529,7 +523,12 @@
             "value": "0",
             "label": "connection needed"
           }
-        ]
+        ],
+        "caseStudy": {
+          "challenge": "AI assistants usually assume an internet connection, which isn't guaranteed everywhere.",
+          "approach": "R&D project: run an LLM entirely on a mobile device, with no server.",
+          "result": "The model runs locally, with no server and no mobile data. The project is still in progress."
+        }
       },
       "make-social-automation": {
         "title": "Social Media Automation - Google Sheets → Facebook & Instagram",
@@ -545,7 +544,12 @@
             "value": "0",
             "label": "manual steps"
           }
-        ]
+        ],
+        "caseStudy": {
+          "challenge": "Posting by hand to Facebook and Instagram every week takes precious time.",
+          "approach": "A Make scenario reads a Google Sheet, publishes to both platforms automatically and updates the status of each post.",
+          "result": "Hours of manual publishing removed every week, with no human touch."
+        }
       },
       "telegram-youtube-summarizer": {
         "title": "AI Telegram Bot - Instant YouTube Summaries",
@@ -557,14 +561,24 @@
             "value": "40 min",
             "label": "of video summarized in seconds"
           }
-        ]
+        ],
+        "caseStudy": {
+          "challenge": "Getting the key points out of a 40-minute YouTube video often means watching the whole thing.",
+          "approach": "A Telegram bot: send it a YouTube link and it replies with an AI summary (n8n, YouTube API, LLM). The architecture is modular.",
+          "result": "A clear summary in seconds. New content sources or output channels are easy to add."
+        }
       },
       "bfa-administration-assistant": {
         "title": "BFA Administration Assistant - Institutional RAG",
         "description": "A RAG assistant trained on real institutional documents to answer admin questions in seconds. Built for a local context where procedures change often and staff spend too much time searching for answers.",
         "impact": "Agents find answers in seconds instead of digging through PDFs. Accurate, grounded in the institution's real documentation - operational from day one.",
         "role": "Design & development",
-        "metrics": []
+        "metrics": [],
+        "caseStudy": {
+          "challenge": "Administrative procedures change often and staff spend too much time digging through PDFs for answers.",
+          "approach": "A RAG assistant (Laravel, MySQL) that answers staff questions from the institution's real administrative documents.",
+          "result": "Answers are found in seconds, grounded in the institution's real documentation."
+        }
       },
       "sud-develop-website": {
         "title": "SUD Develop - Multilingual Corporate Website",
@@ -576,7 +590,12 @@
             "value": "i18n",
             "label": "multilingual site + quote module"
           }
-        ]
+        ],
+        "caseStudy": {
+          "challenge": "SUD Develop needed an online presence that reflects its offering and serves as the first point of contact with prospects.",
+          "approach": "Multilingual corporate site (HTML5, Sass, Bootstrap): division overview, news and an integrated quote request form.",
+          "result": "A stronger online presence, where the quote module turns visits into opportunities without email back-and-forth."
+        }
       },
       "anam-meteo-eval": {
         "title": "ANAM Meteo Eval - 2025 AI Hackathon Winner",
@@ -604,14 +623,24 @@
         "description": "Building a standout resume shouldn't take a full day. CV Studio walks users through a step-by-step flow to produce a polished, modern document - no design skills or Word gymnastics required.",
         "impact": "Modern CVs in minutes, no design background needed. Users leave with a structured, readable document ready to send - removing what was previously a real barrier to job applications.",
         "role": "Design & development",
-        "metrics": []
+        "metrics": [],
+        "caseStudy": {
+          "challenge": "Building a standout resume can take a full day, especially without design skills.",
+          "approach": "A React web app that walks users step by step to a modern, personalised document.",
+          "result": "A structured, readable resume ready to send in minutes."
+        }
       },
       "gestion-bibliotheque": {
         "title": "Library Management - Loans, Returns & Alerts",
         "description": "A well-run library means books that actually circulate. This Laravel/MySQL system handles loans, returns, and users - with automated alerts to prevent losses before they happen.",
         "impact": "Automated loan tracking, overdue alerts, per-user history. A tool that makes the library easier to manage and books more accessible to readers.",
         "role": "Design & development",
-        "metrics": []
+        "metrics": [],
+        "caseStudy": {
+          "challenge": "Without tracking, library loans are hard to control and books get lost.",
+          "approach": "A Laravel / MySQL system that handles loans, returns and users, with automated alerts.",
+          "result": "Automated loan tracking, overdue alerts and per-user history."
+        }
       },
       "bytemarket": {
         "title": "ByteMarket - Vanilla JS E-commerce",
@@ -623,7 +652,12 @@
             "value": "0",
             "label": "frameworks: pure HTML, CSS, JS"
           }
-        ]
+        ],
+        "caseStudy": {
+          "challenge": "Master the web fundamentals before moving on to modern stacks.",
+          "approach": "An e-commerce site built from scratch in pure HTML, CSS and JavaScript, with no framework.",
+          "result": "A solid foundation: every line is understood, and that discipline shows in later projects."
+        }
       }
     },
     "caseStory": {
@@ -642,6 +676,13 @@
       "prev": "Previous step",
       "next": "Next step",
       "wheelHint": "Hover the card and scroll to move through the story, or use the arrows."
+    },
+    "page": {
+      "back": "Portfolio",
+      "metrics": "In numbers",
+      "story": "Problem, solution, result",
+      "allProjects": "All projects",
+      "others": "Other projects"
     }
   },
   "about": {

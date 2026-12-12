@@ -9,7 +9,7 @@ import { SELECT_SKILL_EVENT } from "@/components/CommandPalette";
 import Container from "@/components/Container";
 import CountUp from "@/components/motion/CountUp";
 import { easeOutExpo } from "@/components/motion/easing";
-import { useProjectModal } from "@/components/projects/ProjectProvider";
+import ProjectLink from "@/components/projects/ProjectLink";
 import SectionHeading from "@/components/SectionHeading";
 import { cn } from "@/lib/utils";
 
@@ -26,11 +26,9 @@ type TileProps = {
 
 function Tile({ index, action, span, className, children }: TileProps) {
   const t = useTranslations("impact");
-  const { openProject } = useProjectModal();
 
   const onClick = () => {
     if (!action) return;
-    if ("project" in action) openProject(action.project);
     if ("skillDomain" in action) {
       document.getElementById("skills")?.scrollIntoView({ behavior: "smooth" });
       window.dispatchEvent(new CustomEvent(SELECT_SKILL_EVENT, { detail: { domain: action.skillDomain } }));
@@ -58,7 +56,12 @@ function Tile({ index, action, span, className, children }: TileProps) {
       viewport={{ once: true, margin: "-60px" }}
       transition={{ duration: 0.8, delay: (index % 4) * 0.08, ease: easeOutExpo }}
     >
-      {action && "href" in action ? (
+      {action && "project" in action ? (
+        <ProjectLink id={action.project} className={classes}>
+          {children}
+          {cue}
+        </ProjectLink>
+      ) : action && "href" in action ? (
         <a href={action.href} className={classes}>
           {children}
           {cue}

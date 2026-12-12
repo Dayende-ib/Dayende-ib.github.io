@@ -6,6 +6,7 @@ import Container from "@/components/Container";
 import SectionHeading from "@/components/SectionHeading";
 import { Button } from "@/components/ui/button";
 import { site } from "@/data/site";
+import { projectPath } from "@/lib/projectPath";
 import { cn } from "@/lib/utils";
 
 const articleKeys = ["a1", "a2", "a3", "a4", "a5"] as const;
@@ -33,9 +34,10 @@ export default async function Blog({ locale }: { locale: string }) {
 
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {articleKeys.map((key, index) => {
-            const url = t(`items.${key}.url`);
-            // Lien interne (#project-…) : ouvre la fiche projet au lieu d'un article externe
-            const internal = url.startsWith("#");
+            const rawUrl = t(`items.${key}.url`);
+            // Lien interne (#project-…) : mène à la page du projet au lieu d'un article externe
+            const internal = rawUrl.startsWith("#project-");
+            const url = internal ? projectPath(locale, rawUrl.slice("#project-".length)) : rawUrl;
             return (
               <AnimatedSection key={key} delay={(index % 3) * 0.08} className={cn(index === 0 && "md:col-span-2")}>
                 <a

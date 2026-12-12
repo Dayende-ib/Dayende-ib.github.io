@@ -3,7 +3,7 @@ import { setRequestLocale } from "next-intl/server";
 import CommandPalette from "@/components/CommandPalette";
 import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
-import ProjectProvider from "@/components/projects/ProjectProvider";
+import LegacyProjectHash from "@/components/projects/LegacyProjectHash";
 import About from "@/components/sections/About";
 import Blog from "@/components/sections/Blog";
 import Contact from "@/components/sections/Contact";
@@ -22,22 +22,21 @@ export default async function HomePage({
   setRequestLocale(locale);
 
   return (
-    <ProjectProvider>
-      <div className="min-h-screen bg-background text-foreground">
-        <Navbar />
-        <CommandPalette />
-        <main id="main">
-          <Hero locale={locale} />
-          <Impact />
-          <Skills />
-          <Services locale={locale} />
-          <Projects locale={locale} />
-          <About locale={locale} />
-          <Blog locale={locale} />
-          <Contact locale={locale} />
-        </main>
-        <Footer locale={locale} />
-      </div>
-    </ProjectProvider>
+    <div className="min-h-screen bg-background text-foreground">
+      <LegacyProjectHash />
+      <Navbar />
+      <CommandPalette />
+      <main id="main">
+        <Hero locale={locale} />
+        <Impact />
+        <Skills />
+        <Services locale={locale} />
+        <Projects locale={locale} />
+        <About locale={locale} />
+        <Blog locale={locale} />
+        <Contact locale={locale} />
+      </main>
+      <Footer locale={locale} />
+    </div>
   );
 }

@@ -8,11 +8,10 @@ import { useTranslations } from "next-intl";
 
 import { trackEvent } from "@/components/Analytics";
 import { easeOutExpo } from "@/components/motion/easing";
-import { CONTACT_PREFILL_EVENT } from "@/components/projects/ProjectProvider";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import type { ProjectCategory } from "@/data/projects";
+import { projectsById, type ProjectCategory } from "@/data/projects";
 import { cn } from "@/lib/utils";
 import { submitWeb3Forms } from "@/lib/web3forms";
 
@@ -39,22 +38,25 @@ const noErrors: FormErrors = { name: "", email: "", message: "" };
 
 export default function ContactForm() {
   const t = useTranslations("contact.form");
+  const projects = useTranslations("projects");
   const [form, setForm] = useState<FormState>(initialState);
   const [types, setTypes] = useState<InquiryType[]>([]);
   const [errors, setErrors] = useState<FormErrors>(noErrors);
   const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
 
-  // Pré-remplissage depuis une fiche projet ("Discuter d'un projet similaire")
+  // Pré-remplissage depuis une page projet : /fr/?projet=<id>#contact
   useEffect(() => {
-    const onPrefill = (event: Event) => {
-      const { message, type } = (event as CustomEvent<{ message: string; type?: ProjectCategory }>).detail;
-      setForm((prev) => ({ ...prev, message }));
-      if (type) setTypes([categoryToInquiry[type]]);
-      setStatus("idle");
-    };
-    window.addEventListener(CONTACT_PREFILL_EVENT, onPrefill);
-    return () => window.removeEventListener(CONTACT_PREFILL_EVENT, onPrefill);
-  }, []);
+    const url = new URL(window.location.href);
+    const project = projectsById[url.searchParams.get("projet") ?? ""];
+    if (!project) return;
+    setForm((prev) => ({
+      ...prev,
+      message: projects("prefill", { title: projects(`items.${project.id}.title`) })
+    }));
+    setTypes([categoryToInquiry[project.category]]);
+    url.searchParams.delete("projet");
+    window.history.replaceState(window.history.state, "", url);
+  }, [projects]);
 
   const validate = () => {
     const nextErrors: FormErrors = {

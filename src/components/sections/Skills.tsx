@@ -10,7 +10,7 @@ import AnimatedSection from "@/components/AnimatedSection";
 import { SELECT_SKILL_EVENT } from "@/components/CommandPalette";
 import Container from "@/components/Container";
 import { easeOutExpo } from "@/components/motion/easing";
-import { useProjectModal } from "@/components/projects/ProjectProvider";
+import ProjectLink from "@/components/projects/ProjectLink";
 import { useProjectContent } from "@/components/projects/useProjectContent";
 import SectionHeading from "@/components/SectionHeading";
 import { projectsById } from "@/data/projects";
@@ -60,7 +60,6 @@ function DomainCard({
   const t = useTranslations("skills");
   const locale = useLocale();
   const getContent = useProjectContent();
-  const { openProject } = useProjectModal();
   const Icon = domainIcons[domain.key];
   const selected = domain.skills.find((skill) => skill.id === activeSkill);
   const proofProjects = uniqueProjects(domain);
@@ -174,9 +173,8 @@ function DomainCard({
                           animate={{ opacity: 1, y: 0 }}
                           transition={{ duration: 0.35, delay: 0.1 + index * 0.05, ease: easeOutExpo }}
                         >
-                          <button
-                            type="button"
-                            onClick={() => openProject(id)}
+                          <ProjectLink
+                            id={id}
                             className="group/row flex w-full items-center gap-3 rounded-xl p-2 text-left transition-colors hover:bg-accent"
                           >
                             <span className="relative h-10 w-14 shrink-0 overflow-hidden rounded-lg bg-muted">
@@ -193,7 +191,7 @@ function DomainCard({
                               )}
                             </span>
                             <ArrowUpRight className="h-4 w-4 shrink-0 text-muted-foreground transition-transform duration-300 group-hover/row:rotate-45 group-hover/row:text-foreground" />
-                          </button>
+                          </ProjectLink>
                         </m.li>
                       );
                     })}
@@ -211,10 +209,9 @@ function DomainCard({
           {proofProjects.slice(0, MAX_THUMBS).map((id, index) => {
             const title = getContent(id).title;
             return (
-              <button
+              <ProjectLink
                 key={id}
-                type="button"
-                onClick={() => openProject(id)}
+                id={id}
                 title={title}
                 aria-label={title}
                 className={cn(
@@ -223,7 +220,7 @@ function DomainCard({
                 )}
               >
                 <Image src={projectsById[id].image} alt="" fill sizes="36px" className="object-cover" />
-              </button>
+              </ProjectLink>
             );
           })}
           {proofProjects.length > MAX_THUMBS ? (

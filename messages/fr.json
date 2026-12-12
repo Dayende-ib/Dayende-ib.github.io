@@ -295,7 +295,6 @@
     "ctaLabel": "Discuter de votre projet",
     "ctaGithub": "Voir mon GitHub",
     "filtersLabel": "Filtres projets",
-    "impactEyebrow": "Résultat / impact",
     "archive": {
       "title": "Autres projets",
       "description": "Projets clients, produits en ligne et projets d'études : le statut de chaque projet est indiqué."
@@ -308,11 +307,6 @@
     "copyLink": "Copier le lien du projet",
     "linkCopied": "Lien du projet copié",
     "prefill": "Bonjour Ibrahim, je souhaite discuter d'un projet similaire à « {title} ».",
-    "caseStudy": {
-      "challenge": "Le défi",
-      "approach": "L'approche",
-      "result": "Le résultat"
-    },
     "filters": {
       "all": "Tous",
       "web": "Web",
@@ -529,7 +523,12 @@
             "value": "0",
             "label": "connexion requise"
           }
-        ]
+        ],
+        "caseStudy": {
+          "challenge": "Un assistant IA suppose généralement une connexion internet, qui n'est pas garantie partout.",
+          "approach": "Projet R&D : exécuter un LLM entièrement en local sur mobile, sans serveur.",
+          "result": "Le modèle tourne en local, sans serveur ni données mobiles. Le projet est toujours en cours."
+        }
       },
       "make-social-automation": {
         "title": "Automatisation Social Media - Google Sheets → Facebook & Instagram",
@@ -545,7 +544,12 @@
             "value": "0",
             "label": "intervention manuelle"
           }
-        ]
+        ],
+        "caseStudy": {
+          "challenge": "Publier à la main sur Facebook et Instagram chaque semaine prend un temps précieux.",
+          "approach": "Un scénario Make lit un Google Sheet, publie automatiquement sur les deux plateformes et met à jour le statut de chaque contenu.",
+          "result": "Des heures de publication manuelle supprimées chaque semaine, sans intervention humaine."
+        }
       },
       "telegram-youtube-summarizer": {
         "title": "Bot Telegram IA - Résumés YouTube Instantanés",
@@ -557,14 +561,24 @@
             "value": "40 min",
             "label": "de vidéo résumées en quelques secondes"
           }
-        ]
+        ],
+        "caseStudy": {
+          "challenge": "Extraire l'essentiel d'une vidéo YouTube de 40 minutes oblige souvent à la regarder en entier.",
+          "approach": "Un bot Telegram : on lui envoie un lien YouTube, il renvoie un résumé généré par IA (n8n, API YouTube, LLM). L'architecture est modulaire.",
+          "result": "Un résumé clair en quelques secondes. De nouvelles sources de contenu ou de nouveaux canaux de sortie peuvent être ajoutés facilement."
+        }
       },
       "bfa-administration-assistant": {
         "title": "BFA Administration Assistant - RAG Institutionnel",
         "description": "Un assistant RAG entraîné sur de vrais documents administratifs pour répondre aux questions des agents en quelques secondes. Conçu pour un contexte institutionnel local où les procédures changent souvent.",
         "impact": "Les agents trouvent l'information en secondes au lieu de chercher dans des PDF. Un assistant précis, ancré dans la documentation réelle de l'institution - opérationnel dès le premier jour.",
         "role": "Conception & développement",
-        "metrics": []
+        "metrics": [],
+        "caseStudy": {
+          "challenge": "Les procédures administratives changent souvent et les agents passent trop de temps à chercher les réponses dans des PDF.",
+          "approach": "Un assistant RAG (Laravel, MySQL) qui répond aux questions des agents à partir de vrais documents administratifs de l'institution.",
+          "result": "L'information se trouve en quelques secondes, avec des réponses ancrées dans la documentation réelle de l'institution."
+        }
       },
       "sud-develop-website": {
         "title": "SUD Develop - Site Corporate Multilingue",
@@ -576,7 +590,12 @@
             "value": "i18n",
             "label": "site multilingue + module de devis"
           }
-        ]
+        ],
+        "caseStudy": {
+          "challenge": "SUD Develop avait besoin d'une présence en ligne qui reflète son offre et serve de premier point de contact avec ses clients potentiels.",
+          "approach": "Site corporate multilingue (HTML5, Sass, Bootstrap) : présentation des divisions, actualités et module de demande de devis intégré.",
+          "result": "Une présence en ligne renforcée, où le module de devis transforme les visites en opportunités sans passer par email."
+        }
       },
       "anam-meteo-eval": {
         "title": "ANAM Meteo Eval - Vainqueur Hackathon IA 2025",
@@ -604,14 +623,24 @@
         "description": "Construire un CV qui se démarque ne devrait pas prendre une journée entière. CV Studio guide l'utilisateur étape par étape pour produire un document moderne et personnalisé - sans Word, sans galère.",
         "impact": "Des CVs modernes en quelques minutes, sans compétences en design. Les utilisateurs repartent avec un document structuré, lisible et prêt à envoyer - ce qui était auparavant un vrai frein.",
         "role": "Conception & développement",
-        "metrics": []
+        "metrics": [],
+        "caseStudy": {
+          "challenge": "Construire un CV qui se démarque peut prendre une journée entière, surtout sans compétences en design.",
+          "approach": "Une application web React qui guide l'utilisateur étape par étape pour produire un document moderne et personnalisé.",
+          "result": "Un CV structuré, lisible et prêt à envoyer en quelques minutes."
+        }
       },
       "gestion-bibliotheque": {
         "title": "Gestion de Bibliothèque - Suivi des Emprunts & Alertes",
         "description": "Une bibliothèque bien gérée, ce sont des livres qui circulent vraiment. Ce système Laravel/MySQL suit les emprunts, les retours et les utilisateurs - avec des alertes automatiques pour éviter les pertes.",
         "impact": "Suivi des emprunts automatisé, alertes de retard, historique par utilisateur. Un outil qui rend la bibliothèque plus facile à gérer et les livres plus accessibles pour les lecteurs.",
         "role": "Conception & développement",
-        "metrics": []
+        "metrics": [],
+        "caseStudy": {
+          "challenge": "Sans suivi, les emprunts d'une bibliothèque sont difficiles à contrôler et des livres se perdent.",
+          "approach": "Un système Laravel / MySQL qui gère les emprunts, les retours et les utilisateurs, avec des alertes automatiques.",
+          "result": "Suivi des emprunts automatisé, alertes de retard et historique par utilisateur."
+        }
       },
       "bytemarket": {
         "title": "ByteMarket - E-commerce Vanilla JS",
@@ -623,7 +652,12 @@
             "value": "0",
             "label": "framework : HTML, CSS, JS purs"
           }
-        ]
+        ],
+        "caseStudy": {
+          "challenge": "Maîtriser les fondamentaux du web avant d'aborder les stacks modernes.",
+          "approach": "Un site e-commerce construit de zéro en HTML, CSS et JavaScript purs, sans framework.",
+          "result": "Une base solide : chaque ligne est comprise, et cette discipline se retrouve dans les projets suivants."
+        }
       }
     },
     "caseStory": {
@@ -642,6 +676,13 @@
       "prev": "Étape précédente",
       "next": "Étape suivante",
       "wheelHint": "Survolez la carte et faites défiler pour avancer dans le récit, ou utilisez les flèches."
+    },
+    "page": {
+      "back": "Portfolio",
+      "metrics": "En chiffres",
+      "story": "Problème, solution, résultat",
+      "allProjects": "Tous les projets",
+      "others": "Autres projets"
     }
   },
   "about": {

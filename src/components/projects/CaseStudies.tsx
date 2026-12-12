@@ -7,11 +7,13 @@ import { ArrowUpRight, BookOpen, ChevronLeft, ChevronRight } from "lucide-react"
 import { useTranslations } from "next-intl";
 
 import { easeOutExpo } from "@/components/motion/easing";
+import MediaView from "@/components/projects/MediaView";
 import ProjectBadges from "@/components/projects/ProjectBadges";
-import { useProjectModal } from "@/components/projects/ProjectProvider";
+import ProjectLink from "@/components/projects/ProjectLink";
 import { useProjectContent } from "@/components/projects/useProjectContent";
 import { Button } from "@/components/ui/button";
 import { caseStudyIds, projectsById } from "@/data/projects";
+import { getShowcase } from "@/data/showcase";
 import { hideNavbar } from "@/components/Navbar";
 import { useMediaQuery } from "@/lib/useMediaQuery";
 import { cn } from "@/lib/utils";
@@ -27,134 +29,9 @@ import { cn } from "@/lib/utils";
 const steps = ["challenge", "approach", "result"] as const;
 type StepKey = (typeof steps)[number];
 
-type Media =
-  /** Capture déjà détourée avec son téléphone (PNG transparent) */
-  | { kind: "phone-shot"; src: string }
-  /** Vidéo affichée dans un cadre de téléphone */
-  | { kind: "phone-video"; src: string; poster: string }
-  /** Image ou vidéo affichée dans un cadre de navigateur */
-  | { kind: "browser"; src: string; url: string; video?: boolean; poster?: string };
-
-type Showcase = {
-  /** Teinte d'accent du projet, au format "H S% L%" */
-  accent: string;
-  /** Un visuel par étape du récit */
-  media: [Media, Media, Media];
-};
-
-const showcase: Record<string, Showcase> = {
-  "adfa-market": {
-    accent: "24 100% 52%",
-    media: [
-      { kind: "phone-shot", src: "/projects/adfa/step-1.png" },
-      { kind: "phone-shot", src: "/projects/adfa/step-2.png" },
-      { kind: "phone-shot", src: "/projects/adfa/step-3.png" }
-    ]
-  },
-  "anam-meteo-eval": {
-    accent: "199 89% 48%",
-    media: [
-      { kind: "browser", src: "/projects/anam_meteo.webp", url: "anam-meteo-eval · dashboard" },
-      { kind: "browser", src: "/projects/anam_meteo.webp", url: "anam-meteo-eval · dashboard" },
-      { kind: "browser", src: "/projects/anam_meteo.webp", url: "anam-meteo-eval · dashboard" }
-    ]
-  },
-  mindease: {
-    accent: "152 55% 42%",
-    media: [
-      { kind: "phone-video", src: "/mindease/mobile.mp4", poster: "/projects/mindease.webp" },
-      { kind: "phone-video", src: "/mindease/whatsapp.mp4", poster: "/projects/mindease.webp" },
-      { kind: "browser", src: "/mindease/web.mp4", url: "mindeasev1.vercel.app", video: true, poster: "/projects/mindease.webp" }
-    ]
-  },
-  "meta-ads-conversations": {
-    accent: "221 83% 55%",
-    media: [
-      { kind: "browser", src: "/projects/campagne_ads.webp", url: "Meta Ads Manager" },
-      { kind: "browser", src: "/projects/campagne_ads.webp", url: "Meta Ads Manager" },
-      { kind: "browser", src: "/projects/campagne_ads.webp", url: "Meta Ads Manager" }
-    ]
-  }
-};
-
-const fallbackShowcase = (image: string): Showcase => {
-  const media: Media = { kind: "browser", src: image, url: "" };
-  return { accent: "220 80% 50%", media: [media, media, media] };
-};
-
-const getShowcase = (id: string) => showcase[id] ?? fallbackShowcase(projectsById[id].image);
-
 const accentStyle = (accent: string) => ({ "--case-accent": accent }) as CSSProperties;
 
 const pad = (value: number) => String(value).padStart(2, "0");
-
-/* ── Visuels ─────────────────────────────────────────────────────────────── */
-
-function MediaView({ media }: { media: Media }) {
-  if (media.kind === "phone-shot") {
-    return (
-      <Image
-        src={media.src}
-        alt=""
-        width={520}
-        height={1000}
-        sizes="420px"
-        className="h-full w-auto scale-[1.18] object-contain drop-shadow-[0_30px_60px_rgba(0,0,0,0.35)]"
-      />
-    );
-  }
-
-  if (media.kind === "phone-video") {
-    return (
-      <div className="relative aspect-[9/19] h-[94%] overflow-hidden rounded-[2.6rem] border-[10px] border-neutral-900 bg-black shadow-[0_30px_60px_rgba(0,0,0,0.35)]">
-        <span aria-hidden className="absolute left-1/2 top-2 z-10 h-5 w-24 -translate-x-1/2 rounded-full bg-neutral-900" />
-        <video
-          src={media.src}
-          poster={media.poster}
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="metadata"
-          className="h-full w-full object-cover"
-        />
-      </div>
-    );
-  }
-
-  return (
-    <div className="w-full overflow-hidden rounded-2xl border border-border bg-background shadow-[0_30px_60px_-20px_rgba(0,0,0,0.45)]">
-      <div className="flex items-center gap-3 border-b border-border bg-muted/60 px-4 py-2.5">
-        <span aria-hidden className="flex gap-1.5">
-          <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]" />
-          <span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]" />
-          <span className="h-2.5 w-2.5 rounded-full bg-[#28c840]" />
-        </span>
-        {media.url ? (
-          <span className="mx-auto truncate rounded-full bg-background px-3 py-1 font-mono text-[11px] text-muted-foreground">
-            {media.url}
-          </span>
-        ) : null}
-      </div>
-      <div className="relative aspect-[16/10] bg-muted">
-        {media.video ? (
-          <video
-            src={media.src}
-            poster={media.poster}
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="metadata"
-            className="h-full w-full object-cover object-top"
-          />
-        ) : (
-          <Image src={media.src} alt="" fill sizes="640px" className="object-cover object-left-top" />
-        )}
-      </div>
-    </div>
-  );
-}
 
 /* ── Ordinateur : récit piloté par la molette, seulement sous le curseur ──── */
 
@@ -170,7 +47,6 @@ const MIN_WHEEL_DELTA = 4;
 function CaseStory() {
   const t = useTranslations("projects");
   const getContent = useProjectContent();
-  const { openProject } = useProjectModal();
   const stageRef = useRef<HTMLDivElement>(null);
   const total = caseStudyIds.length;
   const lastCursor = total * steps.length - 1;
@@ -376,9 +252,11 @@ function CaseStory() {
             ) : null}
 
             <div className="mt-4 flex flex-wrap gap-2">
-              <Button onClick={() => openProject(id)}>
-                <BookOpen />
-                {t("cta.readCase")}
+              <Button asChild>
+                <ProjectLink id={id}>
+                  <BookOpen />
+                  {t("cta.readCase")}
+                </ProjectLink>
               </Button>
               {project.liveUrl ? (
                 <Button asChild variant="outline">
@@ -426,7 +304,6 @@ function CaseStory() {
 function MobileCase({ id, index, total }: { id: string; index: number; total: number }) {
   const t = useTranslations("projects");
   const getContent = useProjectContent();
-  const { openProject } = useProjectModal();
   const [step, setStep] = useState<StepKey>("challenge");
   const project = projectsById[id];
   const content = getContent(id);
@@ -438,17 +315,16 @@ function MobileCase({ id, index, total }: { id: string; index: number; total: nu
       style={accentStyle(accent)}
       className="flex w-[86vw] max-w-md shrink-0 snap-center flex-col overflow-hidden rounded-3xl border border-border bg-card"
     >
-      <button
-        type="button"
-        onClick={() => openProject(id)}
+      <ProjectLink
+        id={id}
         aria-label={`${t("cta.readCase")} : ${content.title}`}
-        className="relative aspect-[16/10] bg-muted"
+        className="relative block aspect-[16/10] bg-muted"
       >
         <Image src={project.image} alt="" fill sizes="86vw" className="object-cover" />
         <span className="absolute left-3 top-3 rounded-full bg-black/55 px-2.5 py-1 font-mono text-[11px] text-white backdrop-blur">
           {pad(index + 1)} / {pad(total)}
         </span>
-      </button>
+      </ProjectLink>
 
       <div className="flex flex-1 flex-col p-5">
         <ProjectBadges project={project} />
@@ -490,9 +366,11 @@ function MobileCase({ id, index, total }: { id: string; index: number; total: nu
         ) : null}
 
         <div className="mt-auto flex flex-wrap gap-2 pt-5">
-          <Button size="sm" onClick={() => openProject(id)}>
-            <BookOpen />
-            {t("cta.readCase")}
+          <Button asChild size="sm">
+            <ProjectLink id={id}>
+              <BookOpen />
+              {t("cta.readCase")}
+            </ProjectLink>
           </Button>
           {project.liveUrl ? (
             <Button asChild size="sm" variant="outline">

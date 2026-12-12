@@ -1,5 +1,10 @@
 import type { MetadataRoute } from "next";
 
+import { projects } from "@/data/projects";
+import { projectPath } from "@/lib/projectPath";
+
+import { locales } from "../i18n";
+
 export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -35,6 +40,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 0.8
-    }
+    },
+    ...projects.flatMap((project) =>
+      locales.map((locale) => ({
+        url: `${baseUrl}${projectPath(locale, project.id)}`,
+        lastModified: new Date(),
+        changeFrequency: "monthly" as const,
+        priority: 0.7,
+        alternates: {
+          languages: {
+            fr: `${baseUrl}${projectPath("fr", project.id)}`,
+            en: `${baseUrl}${projectPath("en", project.id)}`
+          }
+        }
+      }))
+    )
   ];
 }

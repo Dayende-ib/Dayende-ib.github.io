@@ -7,6 +7,7 @@ import { getTranslations } from "next-intl/server";
 import Container from "@/components/Container";
 import { CvDownloadButton } from "@/components/CvDownload";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
+import ProjectLink from "@/components/projects/ProjectLink";
 import ThemeToggle from "@/components/ThemeToggle";
 import { Button } from "@/components/ui/button";
 import { projectsById } from "@/data/projects";
@@ -177,10 +178,10 @@ export default async function RecruiterView({ locale }: { locale: string }) {
                       </div>
                       <div className="mt-1 flex flex-wrap gap-2">
                         <Button asChild size="sm" variant="secondary">
-                          <Link href={`/${locale}/#project-${id}`}>
+                          <ProjectLink id={id}>
                             <BookOpen />
                             {t("caseLink")}
-                          </Link>
+                          </ProjectLink>
                         </Button>
                         {project.liveUrl ? (
                           <Button asChild size="sm" variant="outline">

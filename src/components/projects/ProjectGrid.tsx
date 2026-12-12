@@ -8,7 +8,7 @@ import { useTranslations } from "next-intl";
 
 import { easeOutExpo } from "@/components/motion/easing";
 import ProjectBadges from "@/components/projects/ProjectBadges";
-import { useProjectModal } from "@/components/projects/ProjectProvider";
+import ProjectLink from "@/components/projects/ProjectLink";
 import { useProjectContent } from "@/components/projects/useProjectContent";
 import { Button } from "@/components/ui/button";
 import { caseStudyIds, projectFilters, projects, type ProjectFilterKey } from "@/data/projects";
@@ -22,7 +22,6 @@ const archive = projects.filter((project) => !(caseStudyIds as readonly string[]
 export default function ProjectGrid() {
   const t = useTranslations("projects");
   const getContent = useProjectContent();
-  const { openProject } = useProjectModal();
   const [filter, setFilter] = useState<ProjectFilterKey>("all");
   const [expanded, setExpanded] = useState(false);
 
@@ -96,9 +95,8 @@ export default function ProjectGrid() {
                 exit={{ opacity: 0, scale: 0.95, transition: { duration: 0.15 } }}
                 transition={{ duration: 0.5, delay: (index % INITIAL_COUNT) * 0.05, ease: easeOutExpo }}
               >
-                <button
-                  type="button"
-                  onClick={() => openProject(project.id)}
+                <ProjectLink
+                  id={project.id}
                   className="spotlight-card group flex h-full w-full flex-col overflow-hidden rounded-3xl border border-border bg-card text-left transition-all duration-300 hover:-translate-y-1 hover:border-foreground/20"
                 >
                   <span className="relative block aspect-[16/10] w-full overflow-hidden bg-muted">
@@ -131,7 +129,7 @@ export default function ProjectGrid() {
                       ))}
                     </span>
                   </span>
-                </button>
+                </ProjectLink>
               </m.li>
             );
           })}

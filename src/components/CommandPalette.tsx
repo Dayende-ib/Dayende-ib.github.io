@@ -18,18 +18,19 @@ import {
   Moon,
   Search
 } from "lucide-react";
+import { useRouter } from "next/navigation";
 import { useTheme } from "next-themes";
 import { useLocale, useTranslations } from "next-intl";
 
 import { trackEvent } from "@/components/Analytics";
 import { easeOutExpo } from "@/components/motion/easing";
-import { useProjectModal } from "@/components/projects/ProjectProvider";
 import { downloadCv } from "@/components/CvDownload";
 import { buildLocalePath, rememberLocale } from "@/components/LanguageSwitcher";
 import { toast } from "@/components/Toaster";
 import { projects } from "@/data/projects";
 import { sectionIds, site } from "@/data/site";
 import { allSkills, getSkillName } from "@/data/skills";
+import { projectPath } from "@/lib/projectPath";
 import { cn } from "@/lib/utils";
 
 export const OPEN_PALETTE_EVENT = "portfolio:open-palette";
@@ -66,7 +67,7 @@ export default function CommandPalette() {
   const common = useTranslations("common");
   const locale = useLocale();
   const { resolvedTheme, setTheme } = useTheme();
-  const { openProject } = useProjectModal();
+  const router = useRouter();
 
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
@@ -128,7 +129,10 @@ export default function CommandPalette() {
         hint: projectsT(`categories.${project.category}`),
         keywords: project.tags.join(" "),
         icon: FolderOpen,
-        run: () => openProject(project.id)
+        run: () => {
+          trackEvent("project-open", { id: project.id });
+          router.push(projectPath(locale, project.id));
+        }
       })),
       ...allSkills.map((skill) => ({
         id: `skill-${skill.id}`,
@@ -223,7 +227,7 @@ export default function CommandPalette() {
         }
       }
     ];
-  }, [locale, nav, projectsT, skillsT, t, common, openProject, resolvedTheme, setTheme]);
+  }, [locale, nav, projectsT, skillsT, t, common, router, resolvedTheme, setTheme]);
 
   const filtered = useMemo(() => {
     const tokens = normalize(query).split(/\s+/).filter(Boolean);
