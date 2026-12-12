@@ -55,6 +55,12 @@
       "navigate": "navigate",
       "select": "open",
       "close": "close"
+    },
+    "secret": {
+      "label": "sudo hire ibrahim",
+      "hint": "root",
+      "group": "Secret access",
+      "granted": "[sudo] Permission granted. Great choice!"
     }
   },
   "hero": {

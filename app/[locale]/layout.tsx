@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 
 import LocaleProviders from "@/components/LocaleProviders";
+import { siteOgImage } from "@/lib/ogImage";
 
 import { defaultLocale, locales, type Locale } from "../../i18n";
 
@@ -59,20 +60,13 @@ export async function generateMetadata({
       url: localizedUrl,
       locale: ogLocale,
       siteName: "Ibrahim Dayende OUGDA",
-      images: [
-        {
-          url: `https://ibrahimdayende.me/og-image.png`,
-          width: 1200,
-          height: 630,
-          alt: "Ibrahim Dayende OUGDA - Full-Stack Web & Mobile Developer"
-        }
-      ]
+      images: [siteOgImage(resolvedLocale)]
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: ["https://ibrahimdayende.me/og-image.png"]
+      images: [siteOgImage(resolvedLocale).url]
     }
   };
 }

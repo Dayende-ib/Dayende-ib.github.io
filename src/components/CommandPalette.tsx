@@ -16,7 +16,8 @@ import {
   Linkedin,
   MessageCircle,
   Moon,
-  Search
+  Search,
+  Terminal
 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useTheme } from "next-themes";
@@ -31,6 +32,7 @@ import { projects } from "@/data/projects";
 import { sectionIds, site } from "@/data/site";
 import { allSkills, getSkillName } from "@/data/skills";
 import { projectPath } from "@/lib/projectPath";
+import { launchConfetti } from "@/lib/confetti";
 import { cn } from "@/lib/utils";
 
 export const OPEN_PALETTE_EVENT = "portfolio:open-palette";
@@ -38,7 +40,7 @@ export const SELECT_SKILL_EVENT = "portfolio:select-skill";
 
 export const openCommandPalette = () => window.dispatchEvent(new Event(OPEN_PALETTE_EVENT));
 
-type Group = "sections" | "projects" | "skills" | "actions";
+type Group = "secret" | "sections" | "projects" | "skills" | "actions";
 
 type Command = {
   id: string;
@@ -229,14 +231,37 @@ export default function CommandPalette() {
     ];
   }, [locale, nav, projectsT, skillsT, t, common, router, resolvedTheme, setTheme]);
 
+  // Easter egg : n'apparaît qu'en tapant « sudo… »
+  const secret = useMemo<Command>(
+    () => ({
+      id: "secret-hire",
+      group: "secret",
+      label: t("secret.label"),
+      hint: t("secret.hint"),
+      keywords: "",
+      icon: Terminal,
+      run: () => {
+        trackEvent("easter-egg");
+        toast(t("secret.granted"));
+        launchConfetti();
+        window.setTimeout(() => {
+          if (document.getElementById("contact")) scrollToSection("contact");
+          else window.location.href = `/${locale}/#contact`;
+        }, 1400);
+      }
+    }),
+    [locale, t]
+  );
+
   const filtered = useMemo(() => {
+    if (normalize(query).trim().startsWith("sudo")) return [secret];
     const tokens = normalize(query).split(/\s+/).filter(Boolean);
     if (!tokens.length) return commands;
     return commands.filter((command) => {
       const haystack = normalize(`${command.label} ${command.hint ?? ""} ${command.keywords}`);
       return tokens.every((token) => haystack.includes(token));
     });
-  }, [commands, query]);
+  }, [commands, query, secret]);
 
   useEffect(() => {
     setActiveIndex(0);
@@ -276,7 +301,7 @@ export default function CommandPalette() {
     }
   };
 
-  const groups = (["sections", "projects", "skills", "actions"] as const)
+  const groups = (["secret", "sections", "projects", "skills", "actions"] as const)
     .map((group) => ({
       group,
       items: filtered.filter((command) => command.group === group)
@@ -334,8 +359,8 @@ export default function CommandPalette() {
                 </p>
               ) : (
                 groups.map(({ group, items }) => (
-                  <div key={group} role="group" aria-label={t(`groups.${group}`)} className="pb-2">
-                    <p className="eyebrow px-3 pb-1.5 pt-2 text-[10px]">{t(`groups.${group}`)}</p>
+                  <div key={group} role="group" aria-label={group === "secret" ? t("secret.group") : t(`groups.${group}`)} className="pb-2">
+                    <p className="eyebrow px-3 pb-1.5 pt-2 text-[10px]">{group === "secret" ? t("secret.group") : t(`groups.${group}`)}</p>
                     {items.map((command) => {
                       const index = filtered.indexOf(command);
                       const isActive = index === activeIndex;

@@ -4,6 +4,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import RecruiterView from "@/components/recruiter/RecruiterView";
 
 import { defaultLocale, locales, type Locale } from "../../../i18n";
+import { siteOgImage } from "@/lib/ogImage";
 
 type RecruiterPageProps = {
   params: Promise<{ locale: string }>;
@@ -31,7 +32,14 @@ export async function generateMetadata({ params }: RecruiterPageProps): Promise<
       title: t("metaTitle"),
       description: t("metaDescription"),
       type: "profile",
-      url: `/${locale}/recruteur`
+      url: `/${locale}/recruteur`,
+      images: [siteOgImage(locale)]
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: t("metaTitle"),
+      description: t("metaDescription"),
+      images: [siteOgImage(locale).url]
     }
   };
 }

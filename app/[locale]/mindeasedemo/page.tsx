@@ -11,6 +11,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 
 import { defaultLocale, locales, type Locale } from "../../../i18n";
+import { siteOgImage } from "@/lib/ogImage";
 
 type MindeaseDemoPageProps = {
   params: Promise<{ locale: string }>;
@@ -54,7 +55,8 @@ export async function generateMetadata({
       title: t("metaTitle"),
       description: t("metaDescription"),
       type: "website",
-      url: `/${resolvedLocale}/mindeasedemo`
+      url: `/${resolvedLocale}/mindeasedemo`,
+      images: [siteOgImage(resolvedLocale)]
     }
   };
 }

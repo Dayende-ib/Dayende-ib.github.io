@@ -5,6 +5,7 @@ import { Bricolage_Grotesque, Inter, JetBrains_Mono } from "next/font/google";
 import { defaultLocale } from "../i18n";
 import Analytics from "@/components/Analytics";
 import ThemeProvider from "@/components/ThemeProvider";
+import { siteOgImage } from "@/lib/ogImage";
 import "./globals.css";
 
 const inter = Inter({
@@ -71,21 +72,14 @@ export const metadata: Metadata = {
       "Développeur Full-Stack Web & Mobile. Découvrez mes projets, services et réalisations.",
     url: siteUrl,
     locale: "fr_FR",
-    images: [
-      {
-        url: `${siteUrl}/og-image.png`,
-        width: 1200,
-        height: 630,
-        alt: "Ibrahim Dayende OUGDA - Full-Stack Web & Mobile Developer"
-      }
-    ]
+    images: [siteOgImage(defaultLocale)]
   },
   twitter: {
     card: "summary_large_image",
     title: "Ibrahim Dayende OUGDA | Full-Stack Web & Mobile Developer",
     description:
       "Développeur Full-Stack Web & Mobile. Projets web/mobile, automatisation et livraison orientée impact.",
-    images: [`${siteUrl}/og-image.png`]
+    images: [siteOgImage(defaultLocale).url]
   }
 };
 
@@ -130,7 +124,7 @@ export default async function RootLayout({
                 url: "https://ibrahimdayende.me",
                 jobTitle: "Full-Stack Web & Mobile Developer",
                 description: "I build modern web and mobile products, automate with AI, and help brands grow with Meta & Google Ads.",
-                image: "https://ibrahimdayende.me/og-image.png",
+                image: siteOgImage(defaultLocale).url,
                 address: { "@type": "PostalAddress", addressRegion: "West Africa", addressCountry: "BF" },
                 sameAs: [
                   "https://www.linkedin.com/in/ibrahimdayende",
