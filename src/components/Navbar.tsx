@@ -72,7 +72,7 @@ export default function Navbar() {
       <header className="enter fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-4">
         <div
           className={cn(
-            "mx-auto flex max-w-6xl items-center justify-between gap-3 rounded-full border px-2 py-2 transition-all duration-500 sm:pl-3",
+            "mx-auto flex max-w-7xl items-center justify-between gap-3 rounded-full border px-2 py-2 transition-all duration-500 sm:pl-3",
             scrolled
               ? "border-border bg-background/75 shadow-lg shadow-black/10 backdrop-blur-xl"
               : "border-transparent bg-transparent"

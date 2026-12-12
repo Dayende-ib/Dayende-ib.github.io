@@ -31,18 +31,20 @@ export default async function Hero({ locale }: { locale: string }) {
       <Container className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,0.7fr)] lg:gap-10">
         <div className="space-y-6">
           <Enter>
-            <div className="inline-flex flex-wrap items-center gap-x-3 gap-y-1 rounded-full border border-border bg-background/60 py-1.5 pl-2 pr-4 text-xs backdrop-blur">
-              <span className="flex items-center gap-2 rounded-full bg-signal/10 px-2.5 py-1 font-medium text-signal">
-                <span className="relative flex h-2 w-2">
-                  <span className="absolute inline-flex h-full w-full animate-pulse-ring rounded-full bg-signal" />
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-signal" />
+            <div className="space-y-2">
+              <div className="inline-flex items-center gap-2 rounded-full border border-border bg-background/60 py-1.5 pl-1.5 pr-3 text-[11px] backdrop-blur sm:gap-3 sm:pl-2 sm:pr-4 sm:text-xs">
+                <span className="flex items-center gap-2 whitespace-nowrap rounded-full bg-signal/10 px-2.5 py-1 font-medium text-signal">
+                  <span className="relative flex h-2 w-2">
+                    <span className="absolute inline-flex h-full w-full animate-pulse-ring rounded-full bg-signal" />
+                    <span className="relative inline-flex h-2 w-2 rounded-full bg-signal" />
+                  </span>
+                  {t("status")}
                 </span>
-                {t("status")}
-              </span>
-              <span className="font-medium text-foreground">{t("engagement")}</span>
-              <span className="font-mono text-muted-foreground">
+                <span className="whitespace-nowrap font-medium text-foreground">{t("engagement")}</span>
+              </div>
+              <p className="pl-1 font-mono text-[11px] text-muted-foreground sm:text-xs">
                 {t("location")} · <LocalTime />
-              </span>
+              </p>
             </div>
           </Enter>
 

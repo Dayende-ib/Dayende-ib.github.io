@@ -5,6 +5,7 @@ import { getMessages, setRequestLocale } from "next-intl/server";
 import HtmlLang from "@/components/HtmlLang";
 import MotionProvider from "@/components/motion/MotionProvider";
 import ScrollProgress from "@/components/ScrollProgress";
+import ClickEffects from "@/components/motion/ClickEffects";
 import Toaster from "@/components/Toaster";
 
 type Messages = Record<string, AbstractIntlMessages>;
@@ -44,6 +45,7 @@ export default async function LocaleProviders({
         <ScrollProgress />
         {children}
         <Toaster />
+        <ClickEffects />
       </MotionProvider>
     </NextIntlClientProvider>
   );
