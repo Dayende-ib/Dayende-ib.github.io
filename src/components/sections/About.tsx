@@ -7,6 +7,7 @@ import { CvDownloadButton } from "@/components/CvDownload";
 import Container from "@/components/Container";
 import LocalTime from "@/components/LocalTime";
 import ScrollRevealText from "@/components/motion/ScrollRevealText";
+import Publications from "@/components/sections/Publications";
 import SectionHeading from "@/components/SectionHeading";
 import { Button } from "@/components/ui/button";
 import { site } from "@/data/site";
@@ -157,6 +158,8 @@ export default async function About({ locale }: { locale: string }) {
             </AnimatedSection>
           </div>
         </div>
+
+        <Publications locale={locale} />
       </Container>
     </section>
   );

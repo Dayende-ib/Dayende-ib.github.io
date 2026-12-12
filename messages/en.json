@@ -227,33 +227,28 @@
     "title": "What I can build with you",
     "description": "I combine product thinking, technical execution, and acquisition so a project can move forward without too many handoffs.",
     "cta": "Discuss your needs",
-    "benefitLabel": "What it changes:",
     "items": {
       "web": {
         "title": "Clear and robust web products",
         "description": "Sites, dashboards, and applications designed to be fast, maintainable, and genuinely useful to your business.",
-        "benefit": "You get a solid base to launch, test, or evolve a product without rebuilding everything later.",
         "proof": "Typical stack: Next.js, Laravel, Node.js, API integrations.",
         "tag": "Product"
       },
       "mobile": {
         "title": "Mobile apps ready for real use",
         "description": "Flutter apps connected to your APIs, designed for actual field usage, smooth flows, and maintainable evolution.",
-        "benefit": "You reduce friction for users while keeping a coherent technical base for what comes next.",
         "proof": "Approach: simple mobile UX, reliable API layer, readable business logic.",
         "tag": "Mobile"
       },
       "ads": {
         "title": "Acquisition driven by data",
         "description": "Meta and Google Ads campaigns built to produce real business signals, not just flattering surface metrics.",
-        "benefit": "You invest with a clearer view of ROI, ongoing tests, and better decision-making signals.",
         "proof": "Tracking, campaign structure, creative iteration, and continuous optimization.",
         "tag": "Growth"
       },
       "ai": {
         "title": "AI automations that help daily work",
         "description": "Automations that connect tools, reduce repetitive tasks, and speed up operations without overengineering the system.",
-        "benefit": "You save operational time where repetition, delays, or information loss hurt the most.",
         "proof": "Make, n8n, APIs, bots, business workflows, and tailored integrations.",
         "tag": "Automation"
       }
@@ -261,7 +256,6 @@
     "process": {
       "eyebrow": "Process",
       "title": "A simple framework, visible deliverables early",
-      "description": "Clear needs, visible priorities, concrete delivery, then continuous improvement based on real usage.",
       "steps": {
         "scope": {
           "title": "Scoping",
@@ -806,47 +800,39 @@
   "blog": {
     "eyebrow": "Articles & Publications",
     "title": "Technical insights and lessons learned",
-    "description": "Thoughts on development, automation, and building products that actually work.",
-    "readMore": "Read article",
     "ctaLabel": "View LinkedIn profile",
     "items": {
       "a1": {
         "title": "Are you a student? You literally have access to +$200K in FREE tools… and you might not even know it.",
-        "summary": "GitHub Education gives students free access to the same tools professional developers use: Azure cloud credits, a free .dev domain, GitHub Pro, premium courses, and much more. A massive advantage most students overlook.",
         "tag": "Student Resources",
         "date": "2026",
         "url": "https://www.linkedin.com/posts/ibrahimdayende_tu-es-%C3%A9tudiant-tu-as-litt%C3%A9ralement-acc%C3%A8s-activity-7440098929679007744-VbQz?utm_source=social_share_send&utm_medium=member_desktop_web&rcm=ACoAADsMhz4BriTcUi_0p5123bek2prR43tuDlU"
       },
       "a2": {
         "title": "Winning the 2025 AI Hackathon - what I learned in 48 hours",
-        "summary": "The story of the ANAM Météo project: how we designed, built, and presented an AI solution for meteorological data evaluation in under 48 hours.",
         "tag": "Hackathon",
         "date": "2025",
         "url": "https://www.linkedin.com/posts/ibrahimdayende_hackathonia-semainedunumerique-fasodeme-activity-7398673787556220928-g50D?utm_source=social_share_send&utm_medium=member_desktop_web&rcm=ACoAADsMhz4BriTcUi_0p5123bek2prR43tuDlU"
       },
       "a3": {
         "title": "Building a Telegram bot that auto-summarizes YouTube videos with n8n",
-        "summary": "Architecture of an AI agent using n8n: YouTube link detection, transcript extraction, LLM summary, and Telegram response in a single pipeline.",
         "tag": "AI & n8n",
         "date": "2025",
         "url": "#project-telegram-youtube-summarizer"
       },
       "a4": {
         "title": "This website taught me what never to do in UX/UI",
-        "summary": "User Inyerface, built by Belgian agency Bagaar, illustrates the worst UX practices in a playful way. An experience that opened my eyes to the importance of user-centered design.",
         "tag": "UX/UI",
         "date": "2025",
         "url": "https://www.linkedin.com/pulse/ce-site-ma-appris-quil-ne-faut-jamais-faire-en-uxui-ougda-pndde/?trackingId=QajWoyo%2BQwu3%2BNMEMEeOGw%3D%3D"
       },
       "a5": {
         "title": "Your CPA is too high? The problem is probably not your ad budget.",
-        "summary": "On most projects I work on, the issue isn't the ads - it's the system around them. CPA between $0.18 and $0.25, 1,500+ conversations: that's what a well-structured funnel delivers.",
         "tag": "Growth & Ads",
         "date": "2025",
         "url": "https://www.linkedin.com/posts/ibrahimdayende_growthmarketing-conversion-cpa-activity-7416425237803704321-9WF9?utm_source=social_share_send&utm_medium=member_desktop_web&rcm=ACoAADsMhz4BriTcUi_0p5123bek2prR43tuDlU"
       }
-    },
-    "viewProject": "View the project"
+    }
   },
   "contact": {
     "eyebrow": "Contact",

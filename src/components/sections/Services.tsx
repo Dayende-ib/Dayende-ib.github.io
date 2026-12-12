@@ -1,4 +1,4 @@
-import { ArrowRight, ArrowUpRight, Bot, Code2, Megaphone, Smartphone } from "lucide-react";
+import { ArrowUpRight, Bot, Code2, Megaphone, Smartphone } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 
 import AnimatedSection from "@/components/AnimatedSection";
@@ -38,38 +38,30 @@ export default async function Services({ locale }: { locale: string }) {
           }
         />
 
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
           {services.map(({ key, icon: Icon }, index) => (
-            <AnimatedSection key={key} delay={(index % 2) * 0.1} className="h-full">
-              <article className="spotlight-card group flex h-full flex-col rounded-3xl border border-border bg-card p-5 transition-colors duration-300 hover:border-foreground/20 sm:p-6">
-                <div className="flex items-start justify-between gap-4">
-                  <span className="flex h-12 w-12 items-center justify-center rounded-2xl border border-border bg-background transition-all duration-500 group-hover:-rotate-6 group-hover:scale-110 group-hover:border-primary/40 group-hover:text-primary">
+            <AnimatedSection key={key} delay={index * 0.08} className="h-full">
+              <article className="spotlight-card group flex h-full flex-col rounded-3xl border border-border bg-card p-5 transition-colors duration-300 hover:border-foreground/20">
+                <div className="flex items-center gap-3">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-border bg-background transition-all duration-500 group-hover:-rotate-6 group-hover:scale-110 group-hover:border-primary/40 group-hover:text-primary">
                     <Icon className="h-5 w-5" />
                   </span>
                   <span className="font-mono text-xs text-muted-foreground">
                     {String(index + 1).padStart(2, "0")} — {t(`items.${key}.tag`)}
                   </span>
                 </div>
-                <h3 className="mt-5 font-display text-2xl font-semibold tracking-tight">{t(`items.${key}.title`)}</h3>
-                <p className="mt-2 leading-7 text-muted-foreground">{t(`items.${key}.description`)}</p>
-                <div className="mt-4 flex gap-3 rounded-2xl bg-accent/60 p-4">
-                  <ArrowRight className="mt-1 h-4 w-4 shrink-0 text-signal" />
-                  <p className="text-sm leading-6">
-                    <span className="font-medium">{t("benefitLabel")} </span>
-                    <span className="text-muted-foreground">{t(`items.${key}.benefit`)}</span>
-                  </p>
-                </div>
-                <p className="mt-auto pt-4 font-mono text-xs leading-5 text-muted-foreground">{t(`items.${key}.proof`)}</p>
+                <h3 className="mt-4 font-display text-xl font-semibold leading-snug tracking-tight">{t(`items.${key}.title`)}</h3>
+                <p className="mt-2 text-sm leading-6 text-muted-foreground">{t(`items.${key}.description`)}</p>
+                <p className="mt-auto pt-4 font-mono text-[11px] leading-5 text-muted-foreground">{t(`items.${key}.proof`)}</p>
               </article>
             </AnimatedSection>
           ))}
         </div>
 
-        <div className="rounded-3xl border border-border bg-card p-5 sm:p-8">
-          <div className="mb-8 max-w-2xl space-y-2">
+        <div className="rounded-3xl border border-border bg-card p-5 sm:p-6">
+          <div className="mb-6 flex flex-wrap items-baseline gap-x-4 gap-y-1">
             <p className="eyebrow">{t("process.eyebrow")}</p>
-            <h3 className="font-display text-3xl font-semibold tracking-tight">{t("process.title")}</h3>
-            <p className="leading-7 text-muted-foreground">{t("process.description")}</p>
+            <h3 className="font-display text-xl font-semibold tracking-tight sm:text-2xl">{t("process.title")}</h3>
           </div>
           <Process />
         </div>

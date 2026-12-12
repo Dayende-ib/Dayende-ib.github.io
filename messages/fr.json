@@ -227,33 +227,28 @@
     "title": "Ce que je peux construire avec vous",
     "description": "Je combine produit, exécution technique et acquisition pour faire avancer un projet sans multiplier les intermédiaires.",
     "cta": "Discuter de votre besoin",
-    "benefitLabel": "Ce que ça change :",
     "items": {
       "web": {
         "title": "Produits web clairs et robustes",
         "description": "Sites, dashboards et applications conçus pour être rapides, maintenables et réellement utiles à votre activité.",
-        "benefit": "Vous obtenez une base propre pour lancer, tester ou faire évoluer un produit sans repartir de zéro.",
         "proof": "Stack typique: Next.js, Laravel, Node.js, intégration API.",
         "tag": "Produit"
       },
       "mobile": {
         "title": "Applications mobile prêtes pour le terrain",
         "description": "Applications Flutter connectées à vos APIs, pensées pour un usage réel, des parcours fluides et une maintenance simple.",
-        "benefit": "Vous réduisez les frictions côté utilisateur tout en gardant une base technique cohérente pour la suite.",
         "proof": "Approche: UX mobile simple, API fiable, logique métier lisible.",
         "tag": "Mobile"
       },
       "ads": {
         "title": "Acquisition pilotée par les données",
         "description": "Campagnes Meta et Google Ads construites pour générer de vrais signaux business et pas seulement des métriques flatteuses.",
-        "benefit": "Vous investissez avec une lecture plus claire du ROI, des tests continus et un meilleur cadre de décision.",
         "proof": "Tracking, structure de campagnes, itérations créatives et optimisation continue.",
         "tag": "Growth"
       },
       "ai": {
         "title": "Automatisations IA utiles au quotidien",
         "description": "Automations qui relient vos outils, réduisent les tâches répétitives et accélèrent les opérations sans surcomplexifier le système.",
-        "benefit": "Vous gagnez du temps opérationnel là où il y a le plus de répétition, d'attente ou de perte d'information.",
         "proof": "Make, n8n, APIs, bots, workflows métier et intégrations sur mesure.",
         "tag": "Automation"
       }
@@ -261,7 +256,6 @@
     "process": {
       "eyebrow": "Méthode",
       "title": "Un cadre simple, des livrables visibles vite",
-      "description": "Besoin clarifié, priorités visibles, livraison concrète, puis amélioration continue à partir du réel.",
       "steps": {
         "scope": {
           "title": "Cadrage",
@@ -806,47 +800,39 @@
   "blog": {
     "eyebrow": "Articles & Publications",
     "title": "Partages techniques et retours d'expérience",
-    "description": "Réflexions sur le développement, l'automatisation et la construction de produits qui fonctionnent vraiment.",
-    "readMore": "Lire l'article",
     "ctaLabel": "Voir le profil LinkedIn",
     "items": {
       "a1": {
         "title": "Tu es étudiant ? Tu as accès à +200 000$ d'outils GRATUITS… et tu ne le sais peut-être pas.",
-        "summary": "GitHub Education donne aux étudiants un accès gratuit aux mêmes outils que les développeurs professionnels : cloud Azure, domaine .dev, GitHub Pro, formations premium et bien plus. Un avantage énorme souvent ignoré.",
         "tag": "Ressources étudiants",
         "date": "2026",
         "url": "https://www.linkedin.com/posts/ibrahimdayende_tu-es-%C3%A9tudiant-tu-as-litt%C3%A9ralement-acc%C3%A8s-activity-7440098929679007744-VbQz?utm_source=social_share_send&utm_medium=member_desktop_web&rcm=ACoAADsMhz4BriTcUi_0p5123bek2prR43tuDlU"
       },
       "a2": {
         "title": "Vainqueur du Hackathon IA 2025, ce que j'ai appris en 48h",
-        "summary": "Récit du projet ANAM Météo : comment nous avons conçu, développé et présenté une solution IA d'évaluation de données météo en moins de 48 heures.",
         "tag": "Hackathon",
         "date": "2025",
         "url": "https://www.linkedin.com/posts/ibrahimdayende_hackathonia-semainedunumerique-fasodeme-ugcPost-7398673786578935808-9q5H/?utm_source=social_share_send&utm_medium=member_desktop_web&rcm=ACoAADsMhz4BriTcUi_0p5123bek2prR43tuDlU"
       },
       "a3": {
         "title": "Construire un bot Telegram qui résume automatiquement des vidéos YouTube avec n8n",
-        "summary": "Architecture d'un agent IA avec n8n : détection de liens YouTube, extraction de transcription, résumé LLM et réponse Telegram en pipeline.",
         "tag": "IA & n8n",
         "date": "2025",
         "url": "#project-telegram-youtube-summarizer"
       },
       "a4": {
         "title": "Ce site m'a appris ce qu'il ne faut jamais faire en UX/UI",
-        "summary": "User Inyerface, conçu par l'agence Bagaar, illustre les pires pratiques UX de manière pédagogique. Une expérience qui m'a ouvert les yeux sur l'importance de la conception centrée utilisateur.",
         "tag": "UX/UI",
         "date": "2025",
         "url": "https://www.linkedin.com/pulse/ce-site-ma-appris-quil-ne-faut-jamais-faire-en-uxui-ougda-pndde/?trackingId=QajWoyo%2BQwu3%2BNMEMEeOGw%3D%3D"
       },
       "a5": {
         "title": "Votre CPA est trop élevé ? Le problème n'est probablement pas votre budget pub.",
-        "summary": "Sur la plupart des projets que j'accompagne, le souci n'est pas la publicité elle-même - c'est le système autour. CPA entre 0,18 $ et 0,25 $, 1 500+ conversations : voilà ce que produit un funnel bien structuré.",
         "tag": "Growth & Ads",
         "date": "2025",
         "url": "https://www.linkedin.com/posts/ibrahimdayende_growthmarketing-conversion-cpa-activity-7416425237803704321-9WF9?utm_source=social_share_send&utm_medium=member_desktop_web&rcm=ACoAADsMhz4BriTcUi_0p5123bek2prR43tuDlU"
       }
-    },
-    "viewProject": "Voir le projet"
+    }
   },
   "contact": {
     "eyebrow": "Contact",

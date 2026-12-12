@@ -5,7 +5,6 @@ import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
 import LegacyProjectHash from "@/components/projects/LegacyProjectHash";
 import About from "@/components/sections/About";
-import Blog from "@/components/sections/Blog";
 import Contact from "@/components/sections/Contact";
 import Hero from "@/components/sections/Hero";
 import Impact from "@/components/sections/Impact";
@@ -33,7 +32,6 @@ export default async function HomePage({
         <Services locale={locale} />
         <Projects locale={locale} />
         <About locale={locale} />
-        <Blog locale={locale} />
         <Contact locale={locale} />
       </main>
       <Footer locale={locale} />
