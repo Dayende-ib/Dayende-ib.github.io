@@ -5,6 +5,7 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, Github, MessageSquare, PlayCircle 
 import { getTranslations } from "next-intl/server";
 
 import Assistant from "@/components/assistant/Assistant";
+import BackToTop from "@/components/BackToTop";
 import Container from "@/components/Container";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 import CopyLinkButton from "@/components/projects/CopyLinkButton";
@@ -267,6 +268,7 @@ export default async function ProjectPageView({ locale, id }: { locale: string; 
           </p>
         </Container>
       </main>
+      <BackToTop />
       <Assistant />
     </div>
   );

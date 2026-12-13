@@ -1,6 +1,7 @@
 import { setRequestLocale } from "next-intl/server";
 
 import Assistant from "@/components/assistant/Assistant";
+import BackToTop from "@/components/BackToTop";
 import CommandPalette from "@/components/CommandPalette";
 import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
@@ -36,6 +37,7 @@ export default async function HomePage({
         <Contact locale={locale} />
       </main>
       <Footer locale={locale} />
+      <BackToTop />
       <Assistant />
     </div>
   );

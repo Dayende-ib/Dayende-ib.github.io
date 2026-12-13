@@ -10,7 +10,8 @@
     "themeToDark": "Switch to dark mode",
     "language": "Language",
     "emailCopied": "Email copied to clipboard",
-    "copyEmail": "Copy email"
+    "copyEmail": "Copy email",
+    "backToTop": "Back to top"
   },
   "navbar": {
     "ariaLabel": "Main navigation",

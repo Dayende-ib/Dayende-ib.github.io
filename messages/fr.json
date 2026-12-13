@@ -10,7 +10,8 @@
     "themeToDark": "Passer en mode sombre",
     "language": "Langue",
     "emailCopied": "Email copié dans le presse-papiers",
-    "copyEmail": "Copier l'email"
+    "copyEmail": "Copier l'email",
+    "backToTop": "Remonter en haut de la page"
   },
   "navbar": {
     "ariaLabel": "Navigation principale",
