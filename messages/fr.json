@@ -49,7 +49,8 @@
       "theme": "Changer de thème",
       "language": "Switch to English",
       "cv": "Télécharger mon CV",
-      "recruiter": "Ouvrir la vue recruteur"
+      "recruiter": "Ouvrir la vue recruteur",
+      "assistant": "Demander à mon portfolio"
     },
     "hints": {
       "navigate": "naviguer",
@@ -61,7 +62,8 @@
       "hint": "root",
       "group": "Accès secret",
       "granted": "[sudo] Permission accordée. Excellent choix !"
-    }
+    },
+    "ask": "Demander à l'assistant : « {query} »"
   },
   "hero": {
     "status": "Disponible immédiatement",
@@ -1034,5 +1036,306 @@
     "ctaText": "Téléchargez mon CV ou écrivez-moi directement par email ou sur WhatsApp.",
     "emailSubject": "Opportunité pour Ibrahim Dayende OUGDA",
     "fullPortfolio": "Voir le portfolio complet"
+  },
+  "assistant": {
+    "ui": {
+      "launcher": "Demander à mon portfolio",
+      "title": "Demander à mon portfolio",
+      "subtitle": "Assistant hors ligne · rien ne quitte votre navigateur",
+      "intro": "Bonjour ! Je suis l'assistant hors ligne du portfolio d'Ibrahim. Je réponds à partir du contenu de ce site, en français ou en anglais. Dites-moi si vous recrutez ou si vous avez un projet : j'adapterai mes réponses.",
+      "placeholder": "Posez votre question…",
+      "send": "Envoyer",
+      "close": "Fermer l'assistant",
+      "reset": "Nouvelle conversation",
+      "typing": "L'assistant rédige sa réponse",
+      "error": "Je n'arrive pas à charger mes réponses. Vérifiez votre connexion puis réessayez.",
+      "you": "Vous",
+      "bot": "Assistant",
+      "starters": [
+        "Je suis recruteur",
+        "J'ai un projet à réaliser",
+        "Quels sont ses meilleurs projets ?",
+        "Compare MindEase et Adfa Market"
+      ],
+      "understood": "Compris"
+    },
+    "answers": {
+      "and": " et ",
+      "greeting": [
+        "Bonjour ! Que voulez-vous savoir sur Ibrahim : ses projets, ses compétences, son parcours ou sa disponibilité ?",
+        "Bonjour ! Je peux vous parler de ses projets, de ses compétences, de son parcours ou de sa disponibilité. Par quoi commence-t-on ?"
+      ],
+      "greetingPrefix": "Bonjour !",
+      "thanks": [
+        "Avec plaisir. Autre chose ?",
+        "Je vous en prie. Une autre question ?",
+        "Avec plaisir ! N'hésitez pas si vous voulez creuser un projet."
+      ],
+      "bye": "Merci de votre visite ! Si vous voulez aller plus loin, Ibrahim répond sous {response}.",
+      "bot": "Je suis un assistant qui fonctionne entièrement dans votre navigateur, sans IA générative ni serveur. J'analyse votre question (intention, projets, technologies, fautes de frappe), je m'appuie au besoin sur un petit classifieur entraîné sur des centaines d'exemples, puis je compose la réponse à partir du contenu du site. Le texte de vos questions n'est ni envoyé ni enregistré.",
+      "botLimit": "Pour une question que je ne sais pas traiter, le plus sûr est d'écrire directement à Ibrahim.",
+      "help": "Vous pouvez me demander, par exemple :",
+      "helpItems": [
+        "Est-il disponible, et pour quel contrat ?",
+        "Combien de projets en IA ? Lesquels sont en ligne ?",
+        "Apps mobiles avec Supabase ?",
+        "Compare MindEase et Adfa Market",
+        "Qu'a-t-il fait en 2025 ?",
+        "Je suis recruteur (ou : j'ai un projet)"
+      ],
+      "about": "{name} est {role}, basé au Burkina Faso. Il conçoit et met en production des applications web, mobiles et des API qui intègrent l'IA, et il a aussi une solide expérience en acquisition digitale.",
+      "aboutNow": "Lauréat du Hackathon IA 2025, il est aujourd'hui {role} chez {org}.",
+      "pitch": "Ce qui le distingue : un profil hybride produit, code et acquisition, et des résultats mesurables.",
+      "availability": [
+        "Oui, Ibrahim est disponible.",
+        "Bonne nouvelle : Ibrahim est disponible."
+      ],
+      "location": "Ibrahim est basé au Burkina Faso, à l'heure GMT (Ouagadougou). Modes de travail : {location}.",
+      "contact": [
+        "Le plus rapide : WhatsApp ou email. Ibrahim répond sous {response}.",
+        "Vous pouvez le joindre sur WhatsApp ou par email : il répond sous {response}."
+      ],
+      "cv": "Voici son CV en français (PDF). Pour un aperçu en 30 secondes, il y a aussi la vue recruteur.",
+      "pricing": "Le tarif dépend du périmètre, du délai et du type de collaboration (mission freelance ou poste salarié). Décrivez votre besoin : Ibrahim revient vers vous sous {response} avec une proposition claire.",
+      "experience": [
+        "Son parcours, du plus récent au plus ancien :",
+        "Voici son parcours, en commençant par le plus récent :"
+      ],
+      "education": "Ibrahim a obtenu sa {role} au {org} ({period}).",
+      "selfTaught": "Il continue de se former en autodidacte, avec des formations certifiantes sur Coursera, Udemy et LinkedIn Learning.",
+      "languages": "Langues : {languages}. Ce portfolio et son CV existent en français et en anglais.",
+      "results": [
+        "Quelques résultats concrets :",
+        "Des résultats mesurables, tirés de projets réels :"
+      ],
+      "services": "Ibrahim intervient sur quatre fronts :",
+      "process": "Sa méthode, en quatre étapes :",
+      "projectsOverview": [
+        "Le portfolio compte {count} projets. Voici les plus marquants :",
+        "Sur {count} projets, voici ceux qui le représentent le mieux :"
+      ],
+      "projectsSearch": "Projets liés à « {query} » :",
+      "skills": "Ses compétences, par domaine :",
+      "articles": "Ibrahim partage ses retours d'expérience sur LinkedIn. Ses derniers articles :",
+      "joke": "Pourquoi les développeurs confondent-ils Halloween et Noël ? Parce que OCT 31 = DEC 25.",
+      "more": [
+        "Suite de la liste :",
+        "Voici les suivants :"
+      ],
+      "moreEnd": "C'est tout pour cette liste.",
+      "fallback": [
+        "Je n'ai pas bien compris. Je peux parler de ses projets, de ses compétences, de son parcours ou de sa disponibilité, ou vous donner ses coordonnées.",
+        "Je ne suis pas sûr de bien comprendre. Essayez par exemple « Quels projets en Flutter ? » ou « Est-il disponible ? »."
+      ],
+      "sudo": "[sudo] Permission accordée. Excellent choix : voici comment joindre Ibrahim.",
+      "searchHit": [
+        "Voici ce qui correspond le mieux à votre question :",
+        "D'après le contenu du portfolio, ces projets répondent le mieux :"
+      ],
+      "techUnknown": "Je ne trouve pas « {term} » dans ses projets ni dans sa stack. Il a pu l'utiliser ailleurs : le plus sûr est de lui poser la question.",
+      "techOne": [
+        "Oui, Ibrahim utilise {tech} : un projet du portfolio le montre.",
+        "{tech}, oui : un projet du portfolio en témoigne."
+      ],
+      "techMany": [
+        "Oui, Ibrahim utilise {tech} : {count} projets du portfolio le montrent.",
+        "{tech}, oui : on le retrouve dans {count} projets du portfolio."
+      ],
+      "techStack": "Oui, {tech} fait partie de sa stack ({label}), même si aucun projet de ce portfolio ne le met en avant.",
+      "techCombo": "Projets qui combinent {techs} :",
+      "techComboNone": "Aucun projet ne combine {techs}. Voici ceux qui utilisent l'une ou l'autre :",
+      "categoryIntro": "{count} projets dans la catégorie {category} :",
+      "categoryService": "{title} : {description}",
+      "org": "{role} chez {org} ({period}).",
+      "compare": [
+        "Comparaison :",
+        "Les voici côte à côte :"
+      ],
+      "projectCompany": "Projet mené chez {company}.",
+      "projectAward": "Projet lauréat du Hackathon IA 2025.",
+      "projectWip": "Projet en cours de développement.",
+      "projectStack": "Technologies utilisées pour {short} : {tags}.",
+      "projectLinkLive": "Vous pouvez voir {short} en ligne :",
+      "projectLinkNone": "{short} n'a pas de version publique en ligne, mais sa page détaille le travail réalisé.",
+      "projectResults": "Résultat de {short} : {result}",
+      "projectRole": "Rôle d'Ibrahim : {role}.",
+      "projectChallenge": "Le problème : {challenge}",
+      "projectSolution": "La solution : {approach}",
+      "projectCode": "Le code de {short} est public sur GitHub.",
+      "projectCodePrivate": "Le code de {short} est privé (projet client, en entreprise ou non publié), mais Ibrahim peut en présenter l'architecture en entretien.",
+      "clarify": "De quel projet parlez-vous ?",
+      "greetingName": [
+        "Bonjour {name} ! Que voulez-vous savoir sur Ibrahim ?",
+        "Rebonjour {name} ! On continue : projets, parcours ou disponibilité ?"
+      ],
+      "greetingPrefixName": "Bonjour {name} !",
+      "thanksName": [
+        "Avec plaisir, {name}. Autre chose ?",
+        "Je vous en prie, {name} ! Une autre question ?"
+      ],
+      "byeName": "Merci de votre visite, {name} ! Si vous voulez aller plus loin, Ibrahim répond sous {response}.",
+      "compareShared": "Point commun : {tags}.",
+      "compareNothing": "Aucune technologie en commun.",
+      "compareSameCategory": "Même catégorie : {category}.",
+      "compareCategories": "Ils couvrent des catégories différentes.",
+      "atCompany": "chez {company}",
+      "filterOne": "Un seul projet correspond à vos critères ({filters}) :",
+      "filterMany": [
+        "{count} projets correspondent à vos critères ({filters}) :",
+        "J'ai trouvé {count} projets qui réunissent vos critères ({filters}) :"
+      ],
+      "filterNone": "Aucun projet ne réunit tous vos critères ({filters}). Voici ceux qui s'en approchent le plus :",
+      "filterEmpty": "Aucun projet ne correspond à ces critères ({filters}).",
+      "countOne": "Un seul projet ({filters}) :",
+      "countMany": [
+        "{count} projets ({filters}) :",
+        "Réponse : {count} projets ({filters}). Les voici :"
+      ],
+      "countNone": "Aucun projet ne réunit ces critères ({filters}). Les plus proches :",
+      "countAll": "Le portfolio compte {count} projets : {breakdown}.",
+      "countLive": "{count} d'entre eux sont en ligne ou ont une démo.",
+      "countSkills": "{count} technologies, réparties en {domains} domaines :",
+      "countArticles": "{count} articles publiés sur LinkedIn :",
+      "year": [
+        "En {year}, voici ce que faisait Ibrahim :",
+        "Son activité en {year} :"
+      ],
+      "yearNone": "Je n'ai rien dans son parcours pour {year}.",
+      "yearBefore": "Son parcours commence en {first} : je n'ai rien pour {year}.",
+      "latest": [
+        "Ses projets les plus récents ({year}) :",
+        "En {year}, il travaille sur ces projets :"
+      ],
+      "welcomeRecruiter": "Voici l'essentiel pour un recrutement :",
+      "welcomeClient": "Ibrahim peut vous accompagner sur quatre fronts. Décrivez votre besoin : il revient vers vous avec une proposition claire.",
+      "welcomeDeveloper": "Côté technique, voici sa stack par domaine :",
+      "welcomeName": "Que voulez-vous savoir sur Ibrahim ? Dites-moi aussi si vous recrutez ou si vous avez un projet : j'adapterai mes réponses.",
+      "ackName": [
+        "Enchanté, {name} !",
+        "Ravi de vous rencontrer, {name} !"
+      ],
+      "ack_recruiter": [
+        "Noté : vous recrutez.",
+        "Entendu, vous recrutez : je vais à l'essentiel."
+      ],
+      "ack_recruiterNeed": "Noté : vous recrutez, profil {need}.",
+      "ack_client": [
+        "Noté : vous avez un projet.",
+        "Entendu, parlons de votre projet."
+      ],
+      "ack_clientNeed": "Noté : vous avez un projet ({need}).",
+      "ack_developer": [
+        "Bienvenue entre développeurs !",
+        "Bienvenue ! Je vous montre le côté technique."
+      ],
+      "ack_developerNeed": "Bienvenue ! Je retiens votre intérêt pour {need}.",
+      "recall": "Voici ce que je retiens de notre échange :",
+      "recallName": "Voici ce que je retiens de vous, {name} :",
+      "recallNothing": "Je ne sais encore rien de vous. Dites-moi par exemple votre prénom ou « je suis recruteur », et j'adapterai mes réponses.",
+      "memoryNote": "Ces informations restent dans cet onglet : rien n'est envoyé, et tout s'efface à sa fermeture ou si vous me dites « oublie-moi ».",
+      "forget": "C'est oublié : je ne garde plus rien de ce que vous m'avez dit.",
+      "didYouMean": [
+        "Je ne suis pas sûr d'avoir compris. Vouliez-vous dire :",
+        "Pour être sûr de bien répondre, parlez-vous de l'une de ces questions ?"
+      ]
+    },
+    "labels": {
+      "whatsapp": "WhatsApp",
+      "email": "Écrire un email",
+      "linkedin": "LinkedIn",
+      "form": "Formulaire de contact",
+      "live": "Voir en ligne",
+      "demo": "Voir la démo",
+      "page": "Page du projet",
+      "code": "Code source",
+      "cv": "Télécharger le CV",
+      "recruiter": "Vue recruteur",
+      "describe": "Décrire mon besoin",
+      "results": "Tous les résultats",
+      "skills": "Section Compétences",
+      "filter_live": "en ligne",
+      "filter_code": "code public",
+      "filter_client": "projet client",
+      "filter_award": "primé",
+      "filter_wip": "en cours",
+      "github": "GitHub",
+      "memory_name": "Prénom",
+      "memory_profile": "Profil",
+      "memory_need": "Recherche",
+      "memory_topics": "Sujets abordés",
+      "profile_recruiter": "vous recrutez",
+      "profile_client": "vous avez un projet",
+      "profile_developer": "développeur ou curieux de tech",
+      "topic_availability": "disponibilité",
+      "topic_location": "localisation",
+      "topic_contact": "contact",
+      "topic_cv": "CV",
+      "topic_pricing": "tarifs",
+      "topic_experience": "parcours",
+      "topic_education": "formation",
+      "topic_languages": "langues",
+      "topic_achievement": "distinctions",
+      "topic_results": "résultats",
+      "topic_services": "services",
+      "topic_process": "méthode",
+      "topic_projects": "projets",
+      "topic_skills": "compétences",
+      "topic_articles": "articles",
+      "topic_about": "présentation",
+      "topic_pitch": "points forts",
+      "topic_project": "projets en détail",
+      "topic_tech": "technologies",
+      "topic_category": "catégories de projets",
+      "topic_count": "chiffres",
+      "topic_timeline": "chronologie",
+      "topic_latest": "projets récents",
+      "topic_filter": "recherche de projets",
+      "topic_bot": "fonctionnement de l'assistant",
+      "topic_help": "aide",
+      "topic_joke": "humour",
+      "topic_recall": "mémoire",
+      "topic_org": "entreprises"
+    },
+    "suggest": {
+      "more": "Voir d'autres projets",
+      "projectIntro": "Parle-moi de {short}",
+      "best": "Quels sont ses meilleurs projets ?",
+      "available": "Est-il disponible ?",
+      "contact": "Comment le contacter ?",
+      "cv": "Où télécharger son CV ?",
+      "experience": "Quel est son parcours ?",
+      "education": "Quelle est sa formation ?",
+      "languages": "Parle-t-il anglais ?",
+      "location": "Où est-il basé ?",
+      "pitch": "Pourquoi le recruter ?",
+      "pricing": "Combien ça coûte ?",
+      "services": "Que peut-il faire pour moi ?",
+      "process": "Quelle est sa méthode ?",
+      "results": "Quels résultats concrets ?",
+      "hackathon": "Qu'a-t-il gagné ?",
+      "ai": "Ses projets en IA ?",
+      "mobile": "Ses apps mobiles ?",
+      "help": "Que puis-je te demander ?",
+      "skills": "Quelles sont ses compétences ?",
+      "techProjects": "Quels projets en {tech} ?",
+      "projectStack": "Quelle stack pour {short} ?",
+      "projectLink": "Peut-on voir {short} en ligne ?",
+      "projectResults": "Quels résultats pour {short} ?",
+      "projectChallenge": "Quel problème résout {short} ?",
+      "projectCode": "Le code de {short} est-il public ?",
+      "projectRole": "Quel était son rôle sur {short} ?",
+      "about": "Qui est Ibrahim ?",
+      "bot": "Comment fonctionnes-tu ?",
+      "articles": "Que publie-t-il ?",
+      "joke": "Raconte une blague",
+      "memory": "Que sais-tu de moi ?",
+      "count": "Combien de projets en IA ?",
+      "year": "Qu'a-t-il fait en 2025 ?",
+      "latest": "Ses projets les plus récents ?",
+      "live": "Quels projets sont en ligne ?",
+      "compare": "Compare MindEase et Adfa Market",
+      "introduceRecruiter": "Je suis recruteur",
+      "introduceClient": "J'ai un projet à réaliser"
+    }
   }
 }

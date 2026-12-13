@@ -12,6 +12,7 @@ import ThemeToggle from "@/components/ThemeToggle";
 import { Button } from "@/components/ui/button";
 import { projectsById } from "@/data/projects";
 import { site } from "@/data/site";
+import Assistant from "@/components/assistant/Assistant";
 
 /** Projets mis en avant dans la vue recruteur, dans l'ordre d'affichage */
 const keyProjectIds = ["adfa-market", "anam-meteo-eval", "mindease"] as const;
@@ -289,6 +290,7 @@ export default async function RecruiterView({ locale }: { locale: string }) {
           </Button>
         </div>
       </div>
+      <Assistant className="bottom-24 lg:bottom-6" />
     </div>
   );
 }

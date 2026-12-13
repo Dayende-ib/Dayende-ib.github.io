@@ -23,6 +23,7 @@ const pickClientMessages = (messages: Messages): AbstractIntlMessages => ({
   skills: messages.skills,
   projects: messages.projects,
   cv: messages.cv,
+  assistant: { ui: (messages.assistant as Messages).ui },
   services: { process: messages.services.process },
   contact: { form: messages.contact.form }
 });

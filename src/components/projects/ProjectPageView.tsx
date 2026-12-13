@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Github, MessageSquare, PlayCircle } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 
+import Assistant from "@/components/assistant/Assistant";
 import Container from "@/components/Container";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 import CopyLinkButton from "@/components/projects/CopyLinkButton";
@@ -266,6 +267,7 @@ export default async function ProjectPageView({ locale, id }: { locale: string; 
           </p>
         </Container>
       </main>
+      <Assistant />
     </div>
   );
 }

@@ -13,6 +13,7 @@ import {
   Github,
   Hash,
   Languages,
+  MessageCircleQuestion,
   Linkedin,
   MessageCircle,
   Moon,
@@ -24,6 +25,7 @@ import { useTheme } from "next-themes";
 import { useLocale, useTranslations } from "next-intl";
 
 import { trackEvent } from "@/components/Analytics";
+import { openAssistant } from "@/components/assistant/Assistant";
 import { easeOutExpo } from "@/components/motion/easing";
 import { downloadCv } from "@/components/CvDownload";
 import { buildLocalePath, rememberLocale } from "@/components/LanguageSwitcher";
@@ -151,6 +153,14 @@ export default function CommandPalette() {
         }
       })),
       {
+        id: "action-assistant",
+        group: "actions",
+        label: t("actions.assistant"),
+        keywords: "assistant question chat demander ask ia ai",
+        icon: MessageCircleQuestion,
+        run: () => openAssistant()
+      },
+      {
         id: "action-recruiter",
         group: "actions",
         label: t("actions.recruiter"),
@@ -253,15 +263,30 @@ export default function CommandPalette() {
     [locale, t]
   );
 
-  const filtered = useMemo(() => {
+  const filtered = useMemo<Command[]>(() => {
     if (normalize(query).trim().startsWith("sudo")) return [secret];
     const tokens = normalize(query).split(/\s+/).filter(Boolean);
     if (!tokens.length) return commands;
-    return commands.filter((command) => {
+    const matches = commands.filter((command) => {
       const haystack = normalize(`${command.label} ${command.hint ?? ""} ${command.keywords}`);
       return tokens.every((token) => haystack.includes(token));
     });
-  }, [commands, query, secret]);
+    // Rien ne correspond : on propose de poser la question à l'assistant
+    if (!matches.length && query.trim().length >= 3) {
+      const question = query.trim();
+      return [
+        {
+          id: "ask-assistant",
+          group: "actions",
+          label: t("ask", { query: question }),
+          keywords: "",
+          icon: MessageCircleQuestion,
+          run: () => openAssistant(question)
+        }
+      ];
+    }
+    return matches;
+  }, [commands, query, secret, t]);
 
   useEffect(() => {
     setActiveIndex(0);
